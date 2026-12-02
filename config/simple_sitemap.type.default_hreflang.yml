@@ -1,0 +1,15 @@
+uuid: 389590b3-a308-4e80-9f30-53fa773d496e
+langcode: id
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: yaHZPVGZtW3BUvzzdMgc4ed5l4GCiFjcgYlLZmupcqA
+id: default_hreflang
+label: 'hreflang bawaan'
+description: 'Tipe peta situs hreflang bawaan. Peta situs tipe ini dipahami oleh sebagian besar mesin pencari modern.'
+sitemap_generator: default
+url_generators:
+  - custom
+  - entity
+  - entity_menu_link_content
+  - arbitrary

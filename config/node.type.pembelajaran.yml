@@ -1,7 +1,16 @@
 uuid: 3a905036-dd48-4056-9cf8-8a16cd19d61c
 langcode: id
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - scheduler
+third_party_settings:
+  scheduler:
+    publish_enable: true
+    publish_past_date: error
+    publish_required: false
+    unpublish_enable: true
+    unpublish_required: false
 name: Pembelajaran
 type: pembelajaran
 description: 'Konten grup Pembelajaran.'

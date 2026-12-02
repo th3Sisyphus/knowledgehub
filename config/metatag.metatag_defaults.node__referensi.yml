@@ -11,3 +11,4 @@ tags:
   schema_article_description: '[node:field_ringkasan]'
   schema_article_date_published: '[node:created:custom:c]'
   schema_article_date_modified: '[node:changed:custom:c]'
+  og_description: '[node:field_ringkasan]'

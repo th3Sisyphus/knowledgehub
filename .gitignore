@@ -1,1 +1,3 @@
 .env
+# Cookie jar sementara dari setup/verify.sh.
+.sesi-uji/

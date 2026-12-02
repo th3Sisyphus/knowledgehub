@@ -7,7 +7,7 @@ export PATH="$PATH:/c/Program Files/Docker/Docker/resources/bin"
 export MSYS_NO_PATHCONV=1
 dc() { docker compose exec -T drupal "$@"; }
 
-dc composer require drush/drush drupal/pathauto drupal/token drupal/schema_metatag drupal/facets drupal/search_api --no-interaction
+dc composer require drush/drush drupal/pathauto drupal/token drupal/schema_metatag drupal/facets drupal/search_api drupal/simple_sitemap drupal/scheduler drupal/scheduler_content_moderation_integration --no-interaction
 
 # settings.php harus ada dan memuat config_sync_directory sebelum instalasi (dibutuhkan --existing-config).
 dc bash -c '[ -f web/sites/default/settings.php ] || cp web/sites/default/default.settings.php web/sites/default/settings.php'
@@ -29,4 +29,4 @@ if [ "$state" -eq 1 ]; then
   fi
 fi
 
-dc vendor/bin/drush en -y pathauto token schema_metatag schema_article schema_web_page schema_course facets search_api search_api_db content_moderation workflows kh_workflow kh_home kh_feedback kh_search kh_bookmark
+dc vendor/bin/drush en -y pathauto token schema_metatag schema_article schema_web_page schema_course facets search_api search_api_db content_moderation workflows simple_sitemap metatag_open_graph metatag_views schema_web_site scheduler scheduler_content_moderation_integration media media_library jsonapi kh_workflow kh_home kh_search kh_bookmark kh_feedback

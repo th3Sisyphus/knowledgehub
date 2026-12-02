@@ -16,12 +16,12 @@
 #}
 <div class="wrap">
 
-  <section class="hero blob-field">
-    <h1>Temukan jawaban untuk<span>setiap pertanyaan kerja</span></h1>
+  <section class="hero">
+    <h1>Temukan jawaban untuk <span>setiap pertanyaan kerja</span></h1>
     <p>SOP, kebijakan, tutorial, FAQ, dan template untuk satu proses ada di satu tempat.</p>
-    <form class="hero-search" action="{{ hero.search_url }}" method="get" role="search">
+    <form class="hero-search" action="{{ hero.search_url }}" method="get" role="search" aria-label="Pencarian utama">
       <label for="q-hero" class="visually-hidden">Cari di Knowledge Hub</label>
-      <input id="q-hero" name="search_api_fulltext" type="search" placeholder="Contoh: bagaimana mengajukan perjalanan dinas?">
+      <input id="q-hero" name="search_api_fulltext" type="search" placeholder="Cari prosedur, kebijakan, FAQ">
       <button class="button button--primary" type="submit">Cari</button>
     </form>
     {% if hero.chips %}
@@ -36,10 +36,8 @@
 
   <section class="section">
     <div class="section-head">
-      <div>
-        <h2>Jelajahi lima area</h2>
-        <p>Mulai dari jenis bantuan yang paling dekat dengan kebutuhan Anda.</p>
-      </div>
+      <h2>Jelajahi lima area</h2>
+      <a class="section-link" href="/cari">Telusuri semua</a>
     </div>
     <div class="area-grid">
       {% for area in areas %}
@@ -47,7 +45,7 @@
           <span class="area-icon">{% include '@kh_home/kh-home-icon.html.twig' with { name: area.icon } only %}</span>
           <h3><a href="{{ area.url }}">{{ area.label }}</a></h3>
           <p>{{ area.description }}</p>
-          <div class="area-foot"><span>{{ area.count }} konten</span><span class="goto" aria-hidden="true">Buka &rarr;</span></div>
+          <p class="area-foot">{{ area.count }} konten</p>
         </article>
       {% endfor %}
     </div>
@@ -56,10 +54,7 @@
   {% if latest %}
     <section class="section">
       <div class="section-head">
-        <div>
-          <h2>Baru diperbarui</h2>
-          <p>Dokumen dengan pembaruan terakhir.</p>
-        </div>
+        <h2>Baru diperbarui</h2>
         <a class="section-link" href="/cari">Lihat semua</a>
       </div>
       <div class="teaser-grid">
@@ -71,10 +66,7 @@
   {% if faq %}
     <section class="section">
       <div class="section-head">
-        <div>
-          <h2>Pertanyaan populer</h2>
-          <p>Jawaban singkat untuk kendala yang paling sering muncul.</p>
-        </div>
+        <h2>Pertanyaan populer</h2>
       </div>
       <div class="faq-layout">
         <div class="faq-side">
@@ -98,15 +90,7 @@
     </section>
   {% endif %}
 
-  <section class="section">
-    <div class="cta">
-      <h2>Butuh jawaban yang belum ada di sini?</h2>
-      <p>Hubungi Helpdesk IT atau kirim pertanyaan ke Knowledge Manager. Kami bantu arahkan ke dokumen yang tepat.</p>
-      <div class="cta-actions">
-        <a class="button button--primary" href="/bantuan">Lihat Bantuan</a>
-        <a class="button" href="/cari">Telusuri semua konten</a>
-      </div>
-    </div>
-  </section>
+  {# Ajakan ditahan jadi satu baris tenang: halaman ini untuk mencari, bukan untuk banner. #}
+  <p class="help-strip">Belum menemukan jawabannya? <a href="/bantuan">Lihat Bantuan</a> atau hubungi Helpdesk IT ext. 300.</p>
 
 </div>

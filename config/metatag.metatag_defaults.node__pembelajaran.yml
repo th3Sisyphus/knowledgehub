@@ -9,3 +9,4 @@ tags:
   schema_course_type: Course
   schema_course_name: '[node:title]'
   schema_course_description: '[node:field_ringkasan]'
+  og_description: '[node:field_ringkasan]'

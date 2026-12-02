@@ -8,3 +8,4 @@ tags:
   description: '[node:field_ringkasan]'
   schema_web_page_type: WebPage
   schema_web_page_description: '[node:field_ringkasan]'
+  og_description: '[node:field_ringkasan]'

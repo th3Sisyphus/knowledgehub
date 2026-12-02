@@ -28,9 +28,11 @@ function kh_expect_missing($haystack, $needle, $message, &$bad) {
 }
 
 // ---- Prosedur: facet Departemen, Audience, Topik, Jenis. Draft tidak tampil.
+$hidden_draft = kh_check_temp_node('Uji Draft Tersembunyi', 'draft');
 $prosedur = kh_check_page('/prosedur', $bad);
+$hidden_draft->delete();
 kh_expect_contains($prosedur, 'SOP Perjalanan Dinas', '/prosedur tanpa SOP Perjalanan Dinas', $bad);
-kh_expect_missing($prosedur, 'SOP Lembur', '/prosedur menampilkan Draft SOP Lembur', $bad);
+kh_expect_missing($prosedur, 'Uji Draft Tersembunyi', '/prosedur menampilkan Draft', $bad);
 foreach (['Departemen', 'Audience', 'Topik', 'Jenis'] as $facet) {
   kh_expect_contains($prosedur, $facet, '/prosedur tanpa facet ' . $facet, $bad);
 }

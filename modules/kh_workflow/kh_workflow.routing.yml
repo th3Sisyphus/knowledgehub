@@ -1,0 +1,7 @@
+kh_workflow.audit_akses:
+  path: '/admin/reports/audit-akses'
+  defaults:
+    _controller: '\Drupal\kh_workflow\Controller\AuditController::page'
+    _title: 'Audit akses'
+  requirements:
+    _permission: 'access site reports'

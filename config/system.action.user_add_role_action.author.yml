@@ -1,0 +1,14 @@
+uuid: 21b86536-2b88-4e2b-a707-eca5a292ce60
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.author
+  module:
+    - user
+id: user_add_role_action.author
+label: 'Tambahkan peran Author kepada pengguna yang dipilih'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: author

@@ -1,0 +1,15 @@
+uuid: a878d5ef-42f9-472b-96e0-25492d0c3074
+langcode: id
+status: true
+dependencies: {  }
+name: kh_cover_full
+label: 'Cover 1200x675'
+effects:
+  78b42943-6539-4606-bae2-3d148696f116:
+    uuid: 78b42943-6539-4606-bae2-3d148696f116
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 675
+      anchor: center-center

@@ -191,25 +191,30 @@ function kh_theme_summary_fields($jenis, $dept, $audience, $topic, $difficulty) 
 }
 
 /**
- * Blok Reviewer, Review Date, Versi, dan Tautan tetap.
+ * Blok tata kelola: Owner, Reviewer, Review Date, Review frequency, Versi,
+ * dan Tautan tetap. Baris tanpa nilai dilewati.
  */
-function kh_theme_review_fields($node, $dept, $date) {
-  $reviewer = 'Kepala Bagian ' . $dept;
-  if ($dept === 'IT') {
-    $reviewer = 'Helpdesk IT';
+function kh_theme_review_fields($node) {
+  $review_date = kh_theme_field_value($node, 'field_tanggal_review');
+  if ($review_date !== '') {
+    $review_date = kh_theme_date($review_date);
   }
 
-  $version = kh_theme_field_value($node, 'field_versi');
-  if ($version === '') {
-    $version = '1.0';
-  }
+  $rows = [
+    'Penulis' => $node->getOwner()->getDisplayName(),
+    'Owner' => kh_theme_term_label($node, 'field_owner'),
+    'Reviewer' => kh_theme_term_label($node, 'field_reviewer'),
+    'Review Date' => $review_date,
+    'Review frequency' => ucfirst(kh_theme_field_value($node, 'field_frekuensi_review')),
+    'Versi' => kh_theme_field_value($node, 'field_versi'),
+  ];
 
   $fields = [];
-  $fields[] = ['label' => 'Reviewer', 'value' => $reviewer];
-  if ($date !== '') {
-    $fields[] = ['label' => 'Review Date', 'value' => kh_theme_date($date, 12)];
+  foreach ($rows as $label => $value) {
+    if ($value !== '') {
+      $fields[] = ['label' => $label, 'value' => $value];
+    }
   }
-  $fields[] = ['label' => 'Versi', 'value' => $version];
 
   $path = $node->toUrl()->toString();
   $fields[] = ['label' => 'Tautan tetap', 'value' => $path, 'href' => $path];
@@ -218,13 +223,30 @@ function kh_theme_review_fields($node, $dept, $date) {
 }
 
 /**
+ * Tanggal review konten (Y-m-d) untuk banner kesegaran.
+ *
+ * Utama: field_tanggal_review. Konten tanpa field itu memakai tanggal konten
+ * ditambah 12 bulan. Kosong bila keduanya tidak ada.
+ */
+function kh_theme_review_ymd($node, $date) {
+  $review = kh_theme_field_value($node, 'field_tanggal_review');
+  if ($review !== '') {
+    return $review;
+  }
+  if ($date === '') {
+    return '';
+  }
+  return (new DateTimeImmutable($date))->modify('+12 months')->format('Y-m-d');
+}
+
+/**
  * Banner kesegaran dan status konten.
  *
- * Review Date = tanggal konten + 12 bulan (sama dengan blok review). Level:
- * archived, preview (belum terbit), overdue (lewat review), soon (30 hari lagi).
- * Hasil kosong berarti tidak ada banner.
+ * $review_ymd adalah tanggal review dari field tata kelola (sama dengan baris
+ * Review Date di blok review). Level: archived, preview (belum terbit),
+ * overdue (lewat review), soon (30 hari lagi). Hasil kosong berarti tanpa banner.
  */
-function kh_theme_freshness($state, $date) {
+function kh_theme_freshness($state, $review_ymd) {
   if ($state === 'archived') {
     return [
       'level' => 'archived',
@@ -239,11 +261,11 @@ function kh_theme_freshness($state, $date) {
       'text' => 'Konten ini belum dipublikasikan dan hanya terlihat oleh pengguna yang berhak.',
     ];
   }
-  if ($date === '') {
+  if ($review_ymd === '') {
     return [];
   }
 
-  $review_on = (new DateTimeImmutable($date))->modify('+12 months');
+  $review_on = new DateTimeImmutable($review_ymd);
   $today = new DateTimeImmutable('today');
   $days_left = (int) $today->diff($review_on)->format('%r%a');
 
@@ -262,6 +284,38 @@ function kh_theme_freshness($state, $date) {
     ];
   }
   return [];
+}
+
+/**
+ * Cover konten: URL gambar sesuai mode tampilan (kartu 480x270, halaman 1200x675),
+ * teks alternatif dari media, dan ukuran supaya browser menyisihkan ruang sebelum
+ * gambar dimuat. NULL bila konten tanpa cover.
+ */
+function kh_theme_cover($node, array &$variables) {
+  if (!$node->hasField('field_cover') || $node->get('field_cover')->isEmpty()) {
+    return NULL;
+  }
+  $media = $node->get('field_cover')->entity;
+  if (!$media || !$media->access('view') || $media->get('field_media_image')->isEmpty()) {
+    return NULL;
+  }
+
+  $is_card = $variables['view_mode'] === 'teaser';
+  $style = \Drupal\image\Entity\ImageStyle::load($is_card ? 'kh_cover_card' : 'kh_cover_full');
+  $image = $media->get('field_media_image');
+  if (!$style || !$image->entity) {
+    return NULL;
+  }
+
+  $variables['#cache']['tags'] = array_merge($variables['#cache']['tags'] ?? [], $media->getCacheTags(), $image->entity->getCacheTags());
+  return [
+    // Alamat relatif: URL absolut memuat host dan ikut tersimpan di cache render, sehingga
+    // halaman yang pertama dirender lewat host lain (mis. http://localhost dari skrip) merusak gambar.
+    'url' => \Drupal::service('file_url_generator')->transformRelative($style->buildUrl($image->entity->getFileUri())),
+    'alt' => $image->alt,
+    'width' => $is_card ? 480 : 1200,
+    'height' => $is_card ? 270 : 675,
+  ];
 }
 
 /**
@@ -352,9 +406,12 @@ function kh_theme_preprocess_node(array &$variables) {
     'status_class' => $state,
     'callout' => kh_theme_field_value($node, 'field_callout'),
     'fields' => kh_theme_summary_fields($jenis, $dept, $audience, $topic, $difficulty),
-    'review' => kh_theme_review_fields($node, $dept, $date),
+    'review' => kh_theme_review_fields($node),
+    'cover' => kh_theme_cover($node, $variables),
     'toc' => [],
-    'freshness' => kh_theme_freshness($state, $date),
+    // Tanggal review dari field tata kelola. Konten lama tanpa field itu jatuh
+    // kembali ke tanggal konten + 12 bulan, sama dengan aturan lama.
+    'freshness' => kh_theme_freshness($state, kh_theme_review_ymd($node, $date)),
     'feedback' => \Drupal::moduleHandler()->moduleExists('kh_feedback') && $state === 'published',
     'bookmark' => \Drupal::moduleHandler()->moduleExists('kh_bookmark'),
   ];
@@ -366,9 +423,75 @@ function kh_theme_preprocess_node(array &$variables) {
     $variables['kh']['toc'] = count($toc) > 1 ? $toc : [];
   }
 
+  $variables['kh']['editor'] = kh_theme_editor_bar($node, $variables);
+
   $variables['#cache']['tags'][] = 'node:' . $node->id();
   // Banner kesegaran berubah menurut tanggal, jadi cache dibatasi satu hari.
   $variables['#cache']['max-age'] = 86400;
+}
+
+/**
+ * Bilah pengelola di halaman konten: sunting, revisi, hapus, dan langkah workflow.
+ *
+ * Semua tombol memakai hasil access() entitas, bukan tebakan nama role. Metadata
+ * cache tiap hasil access ikut ditempel ke render array, jadi halaman yang
+ * tersimpan di cache untuk satu akun tidak pernah muncul untuk akun lain atau
+ * untuk pengunjung anonim. Mengembalikan [] bila akun tidak boleh apa-apa.
+ */
+function kh_theme_editor_bar($node, array &$variables) {
+  $account = \Drupal::currentUser();
+  $cache = \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($variables);
+
+  $update = $node->access('update', NULL, TRUE);
+  $delete = $node->access('delete', NULL, TRUE);
+  $cache->addCacheableDependency($update)->addCacheableDependency($delete);
+
+  $actions = [];
+  if ($update->isAllowed()) {
+    $actions[] = ['title' => 'Sunting', 'url' => $node->toUrl('edit-form')->toString()];
+  }
+  if ($account->hasPermission('view all revisions')) {
+    $actions[] = ['title' => 'Riwayat revisi', 'url' => '/node/' . $node->id() . '/revisions'];
+  }
+  if ($delete->isAllowed()) {
+    $actions[] = ['title' => 'Hapus', 'url' => $node->toUrl('delete-form')->toString(), 'danger' => TRUE];
+  }
+  // Izin ikut menentukan isi bilah, jadi variannya harus terpisah per izin.
+  $cache->addCacheContexts(['user.permissions']);
+  $cache->applyTo($variables);
+
+  if (!$actions) {
+    return [];
+  }
+
+  return [
+    'actions' => $actions,
+    'state' => $variables['kh']['status'],
+    'state_class' => $variables['kh']['status_class'],
+    'next' => kh_theme_next_transitions($node, $account),
+  ];
+}
+
+/**
+ * Nama transisi workflow yang boleh dipakai akun ini pada konten ini.
+ *
+ * Dipakai untuk kalimat "Langkah Anda berikutnya" di bilah pengelola.
+ */
+function kh_theme_next_transitions($node, $account) {
+  if (!\Drupal::moduleHandler()->moduleExists('content_moderation')) {
+    return [];
+  }
+  $moderation = \Drupal::service('content_moderation.moderation_information');
+  if (!$moderation->isModeratedEntity($node)) {
+    return [];
+  }
+
+  $names = [];
+  $validator = \Drupal::service('content_moderation.state_transition_validation');
+  foreach ($validator->getValidTransitions($node, $account) as $transition) {
+    $names[] = $transition->label();
+  }
+  return $names;
 }
 
 /**
@@ -390,9 +513,12 @@ function kh_theme_preprocess_menu__main(array &$variables) {
       continue;
     }
 
+    // "page" hanya untuk halaman yang sedang dibuka. Halaman konten di bawah
+    // sebuah area memakai "location": areanya aktif, tapi bukan halaman ini.
     $is_same_page = ($alias === $href);
     $is_child_page = (strpos($alias, $href . '/') === 0);
     $item['is_current'] = $is_same_page || $is_child_page;
+    $item['current_value'] = $is_same_page ? 'page' : 'location';
   }
 
   $variables['#cache']['contexts'][] = 'url.path';
@@ -408,31 +534,22 @@ function kh_theme_preprocess_page(array &$variables) {
   $variables['kh_mark_white'] = Markup::create(kh_theme_logo_mark('putih', 40));
   // Tautan Tersimpan di header hanya bila modul kh_bookmark aktif.
   $variables['kh_bookmarks'] = \Drupal::moduleHandler()->moduleExists('kh_bookmark');
+  $variables['kh_account'] = kh_theme_account_menu($variables);
+  $variables['kh_toc'] = kh_theme_page_toc($variables);
+  // Halaman 403 dan 404 mencetak judulnya sendiri di dalam panel error,
+  // jadi blok judul bawaan dimatikan supaya tidak tampil dua kali.
+  $route = \Drupal::routeMatch()->getRouteName();
+  $variables['kh_hide_title'] = in_array($route, ['kh_home.not_found', 'kh_home.access_denied'], TRUE);
 }
 
 /**
- * Deskripsi singkat tiap role untuk halaman profil.
- */
-function kh_theme_role_description($role_id) {
-  $descriptions = [
-    'super_admin' => 'Akses penuh: modul, akun, role, workflow, dan semua konten.',
-    'kh_admin' => 'Membuat dan menyunting konten sendiri, mengelola term, lalu mengirim ke review.',
-    'auditor' => 'Melihat semua status konten, menyetujui atau mengembalikan konten yang direview.',
-  ];
-
-  if (isset($descriptions[$role_id])) {
-    return $descriptions[$role_id];
-  }
-  return '';
-}
-
-/**
- * Tautan cepat di halaman profil, hanya yang boleh dipakai akun ini.
+ * Pintasan pengelola: judul, alamat, penjelasan, dan izin yang dibutuhkan.
  *
- * Tiap tautan: judul, alamat, penjelasan, dan izin yang dibutuhkan.
+ * Satu sumber untuk menu akun di header dan kartu pintasan di halaman profil,
+ * jadi namanya tidak pernah berbeda di dua tempat.
  */
-function kh_theme_profile_links($account) {
-  $candidates = [
+function kh_theme_admin_shortcuts() {
+  return [
     [
       'title' => 'Tambah konten',
       'url' => '/node/add',
@@ -446,10 +563,23 @@ function kh_theme_profile_links($account) {
       'permission' => 'access content overview',
     ],
     [
-      'title' => 'Antrian moderasi',
+      'title' => 'Antrean review',
       'url' => '/admin/content/moderated',
       'text' => 'Setujui atau kembalikan konten yang menunggu review.',
       'permission' => 'view any unpublished content',
+      'count' => TRUE,
+    ],
+    [
+      'title' => 'Umpan balik',
+      'url' => '/admin/reports/kh-feedback',
+      'text' => 'Masukan pembaca per konten.',
+      'permission' => 'access content overview',
+    ],
+    [
+      'title' => 'Audit akses',
+      'url' => '/admin/reports/audit-akses',
+      'text' => 'Akun, role, izin, dan akun yang tidak aktif.',
+      'permission' => 'access site reports',
     ],
     [
       'title' => 'Kelola term',
@@ -464,21 +594,166 @@ function kh_theme_profile_links($account) {
       'permission' => 'administer users',
     ],
   ];
+}
+
+/**
+ * Menu akun di header.
+ *
+ * Saat belum masuk hanya ada tautan "Masuk" yang kecil. Saat sudah masuk:
+ * nama, label role, dan pintasan yang disaring dengan izin sungguhan.
+ * Nama akun berbeda tiap pengguna, jadi konteks cache "user" wajib ada.
+ */
+function kh_theme_account_menu(array &$variables) {
+  $account = \Drupal::currentUser();
+  $cache = \Drupal\Core\Cache\CacheableMetadata::createFromRenderArray($variables);
+  $cache->addCacheContexts(['user']);
+
+  if (!$account->isAuthenticated()) {
+    $cache->applyTo($variables);
+    return ['logged_in' => FALSE];
+  }
+
+  $roles = [];
+  foreach (\Drupal::entityTypeManager()->getStorage('user')->load($account->id())->getRoles(TRUE) as $role_id) {
+    $role = \Drupal\user\Entity\Role::load($role_id);
+    if ($role) {
+      $roles[] = $role->label();
+    }
+  }
+
+  $candidates = kh_theme_admin_shortcuts();
 
   $links = [];
   foreach ($candidates as $candidate) {
+    if (!$account->hasPermission($candidate['permission'])) {
+      continue;
+    }
+    if (!empty($candidate['count'])) {
+      $candidate['badge'] = kh_theme_review_count($cache);
+    }
+    unset($candidate['permission'], $candidate['count'], $candidate['text']);
+    $links[] = $candidate;
+  }
+  $links[] = ['title' => 'Profil saya', 'url' => '/user/' . $account->id()];
+
+  $cache->addCacheContexts(['user.permissions']);
+  $cache->applyTo($variables);
+
+  return [
+    'logged_in' => TRUE,
+    'name' => $account->getDisplayName(),
+    'initial' => mb_strtoupper(mb_substr($account->getDisplayName(), 0, 1)),
+    'role' => $roles ? implode(', ', $roles) : 'Pengguna',
+    'links' => $links,
+    'logout' => \Drupal\Core\Url::fromRoute('user.logout')->toString(),
+  ];
+}
+
+/**
+ * Jumlah konten yang menunggu review (status In Review).
+ */
+function kh_theme_review_count(\Drupal\Core\Cache\CacheableMetadata $cache) {
+  $cache->addCacheTags(['node_list']);
+  try {
+    return (int) \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', KH_BUNDLES, 'IN')
+      ->condition('moderation_state', 'in_review')
+      ->count()
+      ->execute();
+  }
+  catch (\Exception $e) {
+    return 0;
+  }
+}
+
+/**
+ * Daftar isi untuk panel samping halaman konten.
+ *
+ * preprocess_page berjalan sebelum node dirender, jadi judul diambil langsung
+ * dari field body. Id anchor memakai kh_theme_anchor(), fungsi yang sama dengan
+ * yang menyuntik id ke isi, sehingga tautannya selalu cocok.
+ */
+function kh_theme_page_toc(array &$variables) {
+  $node = $variables['node'] ?? NULL;
+  if (!is_object($node) || !in_array($node->bundle(), KH_BUNDLES) || !$node->hasField('body') || $node->get('body')->isEmpty()) {
+    return [];
+  }
+
+  $toc = [];
+  kh_theme_heading_ids((string) $node->get('body')->value, $toc);
+  return count($toc) > 1 ? $toc : [];
+}
+
+/**
+ * Implements hook_preprocess_breadcrumb().
+ *
+ * Menambah JSON-LD BreadcrumbList dari remah roti yang sama, jadi tidak ada
+ * daftar kedua yang bisa berbeda isi. Butir terakhir tanpa alamat dilewati
+ * karena schema.org hanya memakai butir yang punya alamat.
+ */
+function kh_theme_preprocess_breadcrumb(array &$variables) {
+  $items = [];
+  $position = 1;
+  foreach ($variables['breadcrumb'] as $crumb) {
+    if (empty($crumb['url'])) {
+      continue;
+    }
+    $items[] = [
+      '@type' => 'ListItem',
+      'position' => $position++,
+      'name' => (string) $crumb['text'],
+      'item' => \Drupal::request()->getSchemeAndHttpHost() . $crumb['url'],
+    ];
+  }
+  if (count($items) < 2) {
+    return;
+  }
+
+  $data = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $items];
+  $variables['kh_breadcrumb_jsonld'] = Markup::create(json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP));
+  // Alamat absolut ikut nama host, jadi variannya dipisah per host.
+  $variables['#cache']['contexts'][] = 'url.site';
+}
+
+/**
+ * Deskripsi singkat tiap role untuk halaman profil.
+ */
+function kh_theme_role_description($role_id) {
+  $descriptions = [
+    'super_admin' => 'Akses penuh: modul, akun, role, workflow, dan semua konten.',
+    'content_admin' => 'Mengelola seluruh konten, media, dan term.',
+    'author' => 'Membuat dan menyunting konten sendiri, lalu mengirim ke review.',
+    'reviewer' => 'Memeriksa konten In Review, lalu menyetujui atau mengembalikan.',
+    'publisher' => 'Menerbitkan, menjadwalkan, dan mengarsipkan konten yang sudah disetujui.',
+    'auditor' => 'Membaca semua status konten dan laporan audit akses, tanpa mengubah.',
+  ];
+
+  if (isset($descriptions[$role_id])) {
+    return $descriptions[$role_id];
+  }
+  return '';
+}
+
+/**
+ * Tautan cepat di halaman profil, hanya yang boleh dipakai akun ini.
+ *
+ * Tiap tautan: judul, alamat, penjelasan, dan izin yang dibutuhkan.
+ */
+function kh_theme_profile_links($account) {
+  $links = [];
+  foreach (kh_theme_admin_shortcuts() as $candidate) {
     if ($account->hasPermission($candidate['permission'])) {
+      unset($candidate['permission'], $candidate['count']);
       $links[] = $candidate;
     }
   }
 
-  if ($account->hasPermission('access content overview') || $account->id() > 0) {
-    $links[] = [
-      'title' => 'Sunting profil',
-      'url' => '/user/' . $account->id() . '/edit',
-      'text' => 'Ubah nama, email, dan kata sandi.',
-    ];
-  }
+  $links[] = [
+    'title' => 'Sunting profil',
+    'url' => '/user/' . $account->id() . '/edit',
+    'text' => 'Ubah nama, email, dan kata sandi.',
+  ];
 
   return $links;
 }
@@ -541,50 +816,11 @@ function kh_theme_preprocess_html(array &$variables) {
 }
 
 /**
- * Implements hook_page_attachments_alter().
+ * Implements hook_preprocess_pager().
  *
- * Favicon dan gambar OG dari folder branding tema. Gambar OG hanya dipasang bila
- * modul metatag belum mengisinya.
+ * Judul tersembunyi "Pagination" memakai h2. Bawaan h4 melompati tingkat judul
+ * (h1, h2, lalu h4) dan dianggap salah oleh pembaca layar dan axe.
  */
-function kh_theme_page_attachments_alter(array &$attachments) {
-  $base = '/' . \Drupal::service('extension.list.theme')->getPath('kh_theme') . '/branding/';
-
-  // Buang favicon bawaan Drupal supaya tidak bentrok dengan ikon tema.
-  foreach ($attachments['#attached']['html_head_link'] ?? [] as $key => $link) {
-    $rel = $link[0]['rel'] ?? '';
-    if ($rel === 'icon' || $rel === 'shortcut icon') {
-      unset($attachments['#attached']['html_head_link'][$key]);
-    }
-  }
-
-  $icons = [
-    ['rel' => 'icon', 'href' => $base . 'favicon.svg', 'type' => 'image/svg+xml'],
-    ['rel' => 'icon', 'href' => $base . 'favicon-32.png', 'type' => 'image/png', 'sizes' => '32x32'],
-    ['rel' => 'apple-touch-icon', 'href' => $base . 'apple-touch-icon.png'],
-  ];
-  foreach ($icons as $i => $icon) {
-    $attachments['#attached']['html_head'][] = [
-      ['#tag' => 'link', '#attributes' => $icon],
-      'kh_theme_icon_' . $i,
-    ];
-  }
-
-  $has_og_image = FALSE;
-  foreach ($attachments['#attached']['html_head'] ?? [] as $item) {
-    if (($item[0]['#attributes']['property'] ?? '') === 'og:image' || ($item[0]['#attributes']['name'] ?? '') === 'og:image') {
-      $has_og_image = TRUE;
-    }
-  }
-  if (!$has_og_image) {
-    $origin = \Drupal::request()->getSchemeAndHttpHost();
-    $attachments['#attached']['html_head'][] = [
-      ['#tag' => 'meta', '#attributes' => ['property' => 'og:image', 'content' => $origin . $base . 'og-image.png']],
-      'kh_theme_og_image',
-    ];
-    $attachments['#attached']['html_head'][] = [
-      ['#tag' => 'meta', '#attributes' => ['name' => 'twitter:card', 'content' => 'summary_large_image']],
-      'kh_theme_twitter_card',
-    ];
-    $attachments['#cache']['contexts'][] = 'url.site';
-  }
+function kh_theme_preprocess_pager(array &$variables) {
+  $variables['pagination_heading_level'] = 'h2';
 }

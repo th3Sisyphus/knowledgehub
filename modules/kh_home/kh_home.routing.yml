@@ -5,3 +5,19 @@ kh_home.front:
     _title: 'Knowledge Hub'
   requirements:
     _permission: 'access content'
+
+kh_home.not_found:
+  path: '/tidak-ditemukan'
+  defaults:
+    _controller: '\Drupal\kh_home\Controller\ErrorController::notFound'
+    _title: 'Halaman tidak ditemukan'
+  requirements:
+    _access: 'TRUE'
+
+kh_home.access_denied:
+  path: '/akses-ditolak'
+  defaults:
+    _controller: '\Drupal\kh_home\Controller\ErrorController::accessDenied'
+    _title: 'Akses ditolak'
+  requirements:
+    _access: 'TRUE'

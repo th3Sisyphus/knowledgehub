@@ -1,0 +1,13 @@
+uuid: 8b4403e4-1e60-4a8e-aef5-8233554ffecd
+langcode: id
+status: true
+dependencies:
+  config:
+    - simple_sitemap.type.default_hreflang
+_core:
+  default_config_hash: rzLPapRSW-bgTs4MObzlqsqwj5IxPGO9EQZolw2ZzFc
+id: default
+label: Bawaan
+description: 'Peta situs hreflang bawaan - mencantumkan URL yang akan diindeks oleh mesin pencari modern.'
+type: default_hreflang
+weight: 0

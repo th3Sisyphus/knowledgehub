@@ -1,0 +1,15 @@
+uuid: 30d629c9-ba0e-49a7-b255-02fb9e11afa5
+langcode: id
+status: true
+dependencies: {  }
+name: kh_cover_card
+label: 'Cover 480x270'
+effects:
+  af4c530c-bd2c-426d-8aff-6f278e8a2c97:
+    uuid: af4c530c-bd2c-426d-8aff-6f278e8a2c97
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 480
+      height: 270
+      anchor: center-center

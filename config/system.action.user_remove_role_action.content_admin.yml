@@ -1,0 +1,14 @@
+uuid: c19551ff-f093-4b2b-bf8a-e806559f93e1
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.content_admin
+  module:
+    - user
+id: user_remove_role_action.content_admin
+label: 'Hapus peran Admin dari pengguna yang dipilih'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: content_admin

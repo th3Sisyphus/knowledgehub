@@ -65,3 +65,18 @@ function kh_check_alias($node) {
   $manager = \Drupal::service('path_alias.manager');
   return $manager->getAliasByPath('/node/' . $node->id());
 }
+
+/**
+ * Buat node uji: salinan SOP Perjalanan Dinas dengan judul, state, dan pemilik tertentu.
+ * Pemanggil wajib menghapusnya. Dipakai supaya cek tidak bergantung pada state konten
+ * seed, yang berubah saat konten didemokan (diterbitkan, diarsipkan, dan seterusnya).
+ */
+function kh_check_temp_node($title, $state, $owner_id = 1) {
+  $copy = kh_check_node('sop-perjalanan-dinas')->createDuplicate();
+  $copy->set('title', $title);
+  $copy->set('field_slug_asal', 'uji-' . md5($title));
+  $copy->set('moderation_state', $state);
+  $copy->setOwnerId($owner_id);
+  $copy->save();
+  return $copy;
+}

@@ -1,0 +1,4 @@
+favicon:
+  use_default: false
+  path: themes/custom/kh_theme/branding/favicon.svg
+  mimetype: image/svg+xml

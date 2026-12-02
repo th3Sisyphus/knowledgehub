@@ -1,8 +1,23 @@
 {#
-  Node penuh Knowledge Hub: kartu besar dengan kicker, judul, meta, callout,
-  chip field, daftar isi, isi, dan blok review.
+  Node penuh Knowledge Hub. Urutan baca: bilah pengelola (hanya untuk yang
+  berhak), jenis dan status, judul, tanggal, ringkasan, banner kesegaran, cover,
+  catatan penting, fakta kunci, isi, lampiran, umpan balik, lalu tata kelola.
+  Daftar isi dan konten terkait ada di panel samping (page.html.twig).
 #}
 <article{{ attributes.addClass('node', 'jenis-' ~ kh.jenis_class) }}>
+  {% if kh.editor %}
+    <div class="editor-bar" role="region" aria-label="Alat pengelola konten">
+      <span class="editor-state">Status: <span class="status status--{{ kh.editor.state_class }}">{{ kh.editor.state }}</span></span>
+      <span class="editor-actions">
+        {% for action in kh.editor.actions %}
+          <a class="editor-link{% if action.danger %} editor-link--danger{% endif %}" href="{{ action.url }}">{{ action.title }}</a>
+        {% endfor %}
+      </span>
+      {% if kh.editor.next %}
+        <span class="editor-next">Langkah Anda: {{ kh.editor.next|join(', ') }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
   <div class="node-card">
     <div class="node-kicker">
       {% if kh.jenis %}<span class="pill pill--jenis">{{ kh.jenis }}</span>{% endif %}
@@ -12,30 +27,29 @@
     </div>
     <div class="node-head"><h1 class="page-title">{{ label }}</h1></div>
     {% if kh.meta %}<p class="node-meta">{{ kh.meta }}</p>{% endif %}
+    {# Ringkasan dibaca lebih dulu: pembaca tahu isi halaman sebelum masuk ke langkah. #}
+    {% if kh.ringkasan %}<p class="node-lead">{{ kh.ringkasan }}</p>{% endif %}
     {% if kh.freshness %}
       <div class="freshness freshness--{{ kh.freshness.level }}" role="note"><strong>{{ kh.freshness.title }}</strong>{{ kh.freshness.text }}</div>
     {% endif %}
+    {% if kh.cover %}<figure class="node-cover"><img src="{{ kh.cover.url }}" alt="{{ kh.cover.alt }}" width="{{ kh.cover.width }}" height="{{ kh.cover.height }}" fetchpriority="high" decoding="async"></figure>{% endif %}
     {% if kh.callout %}<div class="callout{% if kh.jenis == 'Kebijakan' %} callout--policy{% endif %}">{{ kh.callout }}</div>{% endif %}
     {% if kh.fields %}
       <dl class="fields">
         {% for f in kh.fields %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
       </dl>
     {% endif %}
-    {% if kh.toc %}
-      <nav class="toc" aria-label="Daftar isi">
-        <p>Di halaman ini</p>
-        <ol>
-          {% for item in kh.toc %}<li><a href="#{{ item.id }}">{{ item.text }}</a></li>{% endfor %}
-        </ol>
-      </nav>
-    {% endif %}
+    {# node.field_x, bukan content.field_x: render array selalu terisi kunci, jadi
+       content.field_lampiran tetap "true" dan judul Lampiran muncul tanpa isi. #}
+    {% if node.field_video is not empty %}<div class="node-video">{{ content.field_video }}</div>{% endif %}
     <div class="node-body">{{ content.body }}</div>
+    {% if node.field_lampiran is not empty %}<div class="node-lampiran"><h2>Lampiran</h2>{{ content.field_lampiran }}</div>{% endif %}
     {% if kh.feedback %}
       <section class="feedback" data-kh-feedback="{{ node.id }}" aria-labelledby="fb-title-{{ node.id }}">
         <p id="fb-title-{{ node.id }}">Apakah halaman ini membantu?</p>
         <div class="feedback-actions">
-          <button type="button" class="button" data-helpful="1"><span aria-hidden="true">👍</span> Ya</button>
-          <button type="button" class="button" data-helpful="0"><span aria-hidden="true">👎</span> Belum</button>
+          <button type="button" class="button" data-helpful="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1zM7 11l4.5-8a2 2 0 0 1 3 2.3L13.5 9H19a2 2 0 0 1 2 2.4l-1.4 7A2 2 0 0 1 17.6 20H7z"/></svg> Ya</button>
+          <button type="button" class="button" data-helpful="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 13V4h3a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1zM17 13l-4.5 8a2 2 0 0 1-3-2.3L10.5 15H5a2 2 0 0 1-2-2.4l1.4-7A2 2 0 0 1 6.4 4H17z"/></svg> Belum</button>
         </div>
         <div class="feedback-more" hidden>
           <label for="fb-comment-{{ node.id }}">Apa yang kurang? (opsional)</label>
@@ -45,8 +59,12 @@
         <p class="feedback-thanks" role="status" hidden>Terima kasih atas masukan Anda.</p>
       </section>
     {% endif %}
-    <dl class="review">
-      {% for f in kh.review %}<div><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>{% endfor %}
-    </dl>
+    {# Tata kelola tetap ada di HTML walau terlipat: dosen dan pemeriksaan membacanya. #}
+    <details class="review-box">
+      <summary>Tata kelola konten</summary>
+      <dl class="review">
+        {% for f in kh.review %}<div><dt>{{ f.label }}</dt><dd>{% if f.href %}<a href="{{ f.href }}">{{ f.value }}</a>{% else %}{{ f.value }}{% endif %}</dd></div>{% endfor %}
+      </dl>
+    </details>
   </div>
 </article>

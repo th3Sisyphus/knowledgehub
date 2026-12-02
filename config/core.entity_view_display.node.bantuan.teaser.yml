@@ -6,13 +6,21 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.bantuan.body
     - field.field.node.bantuan.field_callout
+    - field.field.node.bantuan.field_cover
     - field.field.node.bantuan.field_departemen
+    - field.field.node.bantuan.field_frekuensi_review
     - field.field.node.bantuan.field_jenis
+    - field.field.node.bantuan.field_owner
+    - field.field.node.bantuan.field_reviewer
     - field.field.node.bantuan.field_ringkasan
     - field.field.node.bantuan.field_slug_asal
     - field.field.node.bantuan.field_tanggal
+    - field.field.node.bantuan.field_tanggal_review
     - field.field.node.bantuan.field_topik
+    - field.field.node.bantuan.field_versi
     - node.type.bantuan
+  module:
+    - user
 id: node.bantuan.teaser
 targetEntityType: node
 bundle: bantuan
@@ -47,9 +55,15 @@ hidden:
   body: true
   content_moderation_control: true
   field_callout: true
+  field_cover: true
+  field_frekuensi_review: true
+  field_owner: true
+  field_reviewer: true
   field_slug_asal: true
   field_tanggal: true
+  field_tanggal_review: true
   field_topik: true
+  field_versi: true
   langcode: true
   links: true
   search_api_excerpt: true

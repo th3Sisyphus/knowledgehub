@@ -5,14 +5,22 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.alat_kerja.body
+    - field.field.node.alat_kerja.field_cover
     - field.field.node.alat_kerja.field_departemen
+    - field.field.node.alat_kerja.field_frekuensi_review
     - field.field.node.alat_kerja.field_jenis
+    - field.field.node.alat_kerja.field_lampiran
+    - field.field.node.alat_kerja.field_owner
+    - field.field.node.alat_kerja.field_reviewer
     - field.field.node.alat_kerja.field_ringkasan
     - field.field.node.alat_kerja.field_slug_asal
     - field.field.node.alat_kerja.field_tanggal
+    - field.field.node.alat_kerja.field_tanggal_review
     - field.field.node.alat_kerja.field_topik
     - field.field.node.alat_kerja.field_versi
     - node.type.alat_kerja
+  module:
+    - user
 id: node.alat_kerja.teaser
 targetEntityType: node
 bundle: alat_kerja
@@ -46,8 +54,14 @@ content:
 hidden:
   body: true
   content_moderation_control: true
+  field_cover: true
+  field_frekuensi_review: true
+  field_lampiran: true
+  field_owner: true
+  field_reviewer: true
   field_slug_asal: true
   field_tanggal: true
+  field_tanggal_review: true
   field_topik: true
   field_versi: true
   langcode: true

@@ -1,0 +1,10 @@
+{
+  "name": "kh-browser-checks",
+  "private": true,
+  "type": "module",
+  "description": "Uji aksesibilitas dan responsif Knowledge Hub di browser.",
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "playwright-core": "^1.50.0"
+  }
+}

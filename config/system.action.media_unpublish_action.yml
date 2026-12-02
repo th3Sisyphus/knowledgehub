@@ -1,0 +1,13 @@
+uuid: ab82bc3c-c7d3-408c-8245-4f68789af509
+langcode: id
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: CsK6TseQ2DatEbZgbd30swOlZ28_HHwAESU2LvEnWq0
+id: media_unpublish_action
+label: 'Batalkan penerbitan media'
+type: media
+plugin: 'entity:unpublish_action:media'
+configuration: {  }

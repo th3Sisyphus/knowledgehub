@@ -1,0 +1,16 @@
+uuid: 31af5ac7-05cf-4dcf-a201-d3074bd08426
+langcode: id
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: VWUWqwszm5ZaqT3frIPWjyyVmvmWnWMFRphkVXCl8t0
+id: image
+label: Gambar
+description: 'Berkas gambar yang di-host secara lokal.'
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_image
+field_map:
+  name: name

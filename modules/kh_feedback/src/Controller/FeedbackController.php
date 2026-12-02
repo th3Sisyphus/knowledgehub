@@ -127,7 +127,7 @@ class FeedbackController extends ControllerBase {
       'summary' => [
         '#type' => 'table',
         '#caption' => $this->t('Konten dengan masukan "Belum membantu" terbanyak'),
-        '#header' => [$this->t('Konten'), '👍', '👎'],
+        '#header' => [$this->t('Konten'), $this->t('Ya'), $this->t('Belum')],
         '#rows' => $rows,
         '#empty' => $this->t('Belum ada umpan balik.'),
       ],

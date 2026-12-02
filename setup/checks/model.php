@@ -39,7 +39,8 @@ function kh_check_allows_auto_create($field_config) {
  * Field wajib ada dan wajib diisi di tiap content type.
  */
 function kh_check_required_fields($bundle, &$bad) {
-  $required_fields = ['field_jenis', 'field_departemen', 'field_topik', 'field_ringkasan'];
+  $required_fields = ['field_jenis', 'field_departemen', 'field_topik', 'field_ringkasan',
+    'field_owner', 'field_reviewer', 'field_tanggal_review', 'field_frekuensi_review'];
 
   foreach ($required_fields as $field_name) {
     $field = FieldConfig::loadByName('node', $bundle, $field_name);

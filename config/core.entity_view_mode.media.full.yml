@@ -1,0 +1,13 @@
+uuid: e92e940b-861b-4753-ac67-ea88b9b4459a
+langcode: id
+status: false
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: dTfAUHooYV0uOVPO3saGpgv-c5PppJXDwxvwRTJOycM
+id: media.full
+label: 'Konten lengkap'
+description: ''
+targetEntityType: media
+cache: true

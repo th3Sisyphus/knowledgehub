@@ -1,0 +1,98 @@
+uuid: 5d8e6425-7d35-4c9a-b46f-d93809ab99ad
+langcode: id
+status: true
+dependencies:
+  config:
+    - node.type.alat_kerja
+    - node.type.bantuan
+    - node.type.pembelajaran
+    - node.type.prosedur
+    - node.type.referensi
+    - taxonomy.vocabulary.audience
+    - taxonomy.vocabulary.departemen
+    - taxonomy.vocabulary.difficulty
+    - taxonomy.vocabulary.jenis_alat_kerja
+    - taxonomy.vocabulary.jenis_bantuan
+    - taxonomy.vocabulary.jenis_pembelajaran
+    - taxonomy.vocabulary.jenis_prosedur
+    - taxonomy.vocabulary.jenis_referensi
+    - taxonomy.vocabulary.topik
+    - workflows.workflow.kh_editorial
+  module:
+    - content_moderation
+    - media
+    - navigation
+    - node
+    - system
+    - taxonomy
+id: content_admin
+label: Admin
+weight: 10
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access media overview'
+  - 'access navigation'
+  - 'access taxonomy overview'
+  - 'create alat_kerja content'
+  - 'create bantuan content'
+  - 'create media'
+  - 'create pembelajaran content'
+  - 'create prosedur content'
+  - 'create referensi content'
+  - 'create terms in audience'
+  - 'create terms in departemen'
+  - 'create terms in difficulty'
+  - 'create terms in jenis_alat_kerja'
+  - 'create terms in jenis_bantuan'
+  - 'create terms in jenis_pembelajaran'
+  - 'create terms in jenis_prosedur'
+  - 'create terms in jenis_referensi'
+  - 'create terms in topik'
+  - 'delete all revisions'
+  - 'delete any alat_kerja content'
+  - 'delete any bantuan content'
+  - 'delete any media'
+  - 'delete any pembelajaran content'
+  - 'delete any prosedur content'
+  - 'delete any referensi content'
+  - 'delete terms in audience'
+  - 'delete terms in departemen'
+  - 'delete terms in difficulty'
+  - 'delete terms in jenis_alat_kerja'
+  - 'delete terms in jenis_bantuan'
+  - 'delete terms in jenis_pembelajaran'
+  - 'delete terms in jenis_prosedur'
+  - 'delete terms in jenis_referensi'
+  - 'delete terms in topik'
+  - 'edit any alat_kerja content'
+  - 'edit any bantuan content'
+  - 'edit any pembelajaran content'
+  - 'edit any prosedur content'
+  - 'edit any referensi content'
+  - 'edit terms in audience'
+  - 'edit terms in departemen'
+  - 'edit terms in difficulty'
+  - 'edit terms in jenis_alat_kerja'
+  - 'edit terms in jenis_bantuan'
+  - 'edit terms in jenis_pembelajaran'
+  - 'edit terms in jenis_prosedur'
+  - 'edit terms in jenis_referensi'
+  - 'edit terms in topik'
+  - 'revert all revisions'
+  - 'update any media'
+  - 'use kh_editorial transition revise'
+  - 'use kh_editorial transition save_draft'
+  - 'use kh_editorial transition submit_review'
+  - 'view alat_kerja revisions'
+  - 'view all revisions'
+  - 'view any unpublished content'
+  - 'view bantuan revisions'
+  - 'view latest version'
+  - 'view media'
+  - 'view pembelajaran revisions'
+  - 'view prosedur revisions'
+  - 'view referensi revisions'
+  - 'view the administration theme'
+  - 'view vocabulary labels'

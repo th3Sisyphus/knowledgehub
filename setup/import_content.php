@@ -125,8 +125,8 @@ $bundle_of_group = [
 $catalog = json_decode(file_get_contents('/opt/drupal/setup/catalog.json'), TRUE, 512, JSON_THROW_ON_ERROR);
 $nodes = \Drupal::entityTypeManager()->getStorage('node');
 
-// Konten seed dimiliki demo_admin supaya Admin bisa mengeditnya.
-$demo_admin = user_load_by_name('demo_admin');
+// Konten seed dimiliki rina (Author) supaya Author bisa mengeditnya.
+$demo_admin = user_load_by_name('rina');
 $owner = 1;
 if ($demo_admin) {
   $owner = (int) $demo_admin->id();

@@ -1,7 +1,16 @@
 uuid: 7793bcaf-843a-4e6b-ac3a-f2898ec5ed56
 langcode: id
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - scheduler
+third_party_settings:
+  scheduler:
+    publish_enable: true
+    publish_past_date: error
+    publish_required: false
+    unpublish_enable: true
+    unpublish_required: false
 name: Referensi
 type: referensi
 description: 'Konten grup Referensi.'

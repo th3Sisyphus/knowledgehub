@@ -35,6 +35,8 @@ foreach ($want as $bundle => $count) {
   $query = \Drupal::entityQuery('node');
   $query->accessCheck(FALSE);
   $query->condition('type', $bundle);
+  // Hanya konten impor (punya ID asal). Konten contoh demo dan buatan editor tidak dihitung.
+  $query->exists('field_slug_asal');
   $got = (int) $query->count()->execute();
 
   if ($got !== $count) {
@@ -54,10 +56,9 @@ elseif ($sop->get('field_jenis')->entity->label() !== 'SOP') {
   $bad[] = 'jenis sop-perjalanan-dinas bukan SOP';
 }
 
-// SOP Lembur berstatus Draft: harus ada dan tidak terbit.
-$lembur = kh_check_node('sop-lembur');
-if (!$lembur || $lembur->isPublished()) {
-  $bad[] = 'sop-lembur harus ada dan tidak terbit';
+// SOP Lembur (Draft saat diimpor) harus ada. Statusnya boleh berubah saat didemokan.
+if (!kh_check_node('sop-lembur')) {
+  $bad[] = 'sop-lembur harus ada';
 }
 
 kh_check_report($bad);

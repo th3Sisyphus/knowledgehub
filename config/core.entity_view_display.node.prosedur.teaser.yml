@@ -6,16 +6,24 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.prosedur.body
     - field.field.node.prosedur.field_audience
+    - field.field.node.prosedur.field_cover
     - field.field.node.prosedur.field_departemen
+    - field.field.node.prosedur.field_frekuensi_review
     - field.field.node.prosedur.field_jenis
+    - field.field.node.prosedur.field_lampiran
+    - field.field.node.prosedur.field_owner
+    - field.field.node.prosedur.field_reviewer
     - field.field.node.prosedur.field_ringkasan
     - field.field.node.prosedur.field_slug_asal
     - field.field.node.prosedur.field_sumber
     - field.field.node.prosedur.field_tanggal
+    - field.field.node.prosedur.field_tanggal_review
     - field.field.node.prosedur.field_topik
     - field.field.node.prosedur.field_versi
     - field.field.node.prosedur.field_wajib
     - node.type.prosedur
+  module:
+    - user
 id: node.prosedur.teaser
 targetEntityType: node
 bundle: prosedur
@@ -50,9 +58,15 @@ hidden:
   body: true
   content_moderation_control: true
   field_audience: true
+  field_cover: true
+  field_frekuensi_review: true
+  field_lampiran: true
+  field_owner: true
+  field_reviewer: true
   field_slug_asal: true
   field_sumber: true
   field_tanggal: true
+  field_tanggal_review: true
   field_topik: true
   field_versi: true
   field_wajib: true

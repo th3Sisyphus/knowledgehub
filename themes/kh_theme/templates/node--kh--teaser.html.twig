@@ -1,14 +1,24 @@
 {#
-  Teaser Knowledge Hub: kartu dengan pill jenis, pill tingkat kesulitan, judul,
-  ringkasan, dan tag. Seluruh kartu bisa diklik lewat pseudo-element di tautan judul.
+  Teaser Knowledge Hub: baris ringkas. Thumbnail kecil, jenis, judul, ringkasan
+  satu baris, tag, dan tanggal pembaruan. Seluruh kartu bisa diklik lewat
+  pseudo-element di tautan judul.
+
+  Judul memakai h2 supaya urutan judul halaman tidak melompat (h1 lalu h2).
 #}
-<article{{ attributes.addClass('teaser') }}>
+<article{{ attributes.addClass('teaser', kh.cover ? 'teaser--cover') }}>
   {% if kh.bookmark %}{% include '@kh_theme/kh-bookmark-button.html.twig' with { nid: node.id, title: node.label, url: url, jenis: kh.jenis, snippet: kh.ringkasan, icon_only: true } only %}{% endif %}
-  <div class="teaser-row">
-    {% if kh.jenis %}<span class="teaser-type">{{ kh.jenis }}</span>{% endif %}
-    {% if kh.diff %}<span class="teaser-level">{{ kh.diff }}</span>{% endif %}
+  {# Gambar kartu dekoratif: judul di bawahnya sudah menjadi tautan, jadi tautan gambar disembunyikan dari keyboard dan pembaca layar. #}
+  {% if kh.cover %}<a class="teaser-cover" href="{{ url }}" tabindex="-1" aria-hidden="true"><img src="{{ kh.cover.url }}" alt="" width="{{ kh.cover.width }}" height="{{ kh.cover.height }}" loading="lazy" decoding="async"></a>{% endif %}
+  <div class="teaser-main">
+    <div class="teaser-row">
+      {% if kh.jenis %}<span class="teaser-type">{{ kh.jenis }}</span>{% endif %}
+      {% if kh.diff %}<span class="teaser-level">{{ kh.diff }}</span>{% endif %}
+    </div>
+    <h2><a href="{{ url }}" rel="bookmark">{{ label }}</a></h2>
+    {% if kh.ringkasan %}<p>{{ kh.ringkasan }}</p>{% endif %}
+    <p class="teaser-meta">
+      {% if kh.tags %}<span class="teaser-tags">{{ kh.tags|join(' · ') }}</span>{% endif %}
+      {% if kh.meta %}<span class="teaser-date">{{ kh.meta }}</span>{% endif %}
+    </p>
   </div>
-  <h3><a href="{{ url }}" rel="bookmark">{{ label }}</a></h3>
-  {% if kh.ringkasan %}<p>{{ kh.ringkasan }}</p>{% endif %}
-  {% if kh.tags %}<ul class="tags">{% for t in kh.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
 </article>

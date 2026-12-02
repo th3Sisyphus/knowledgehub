@@ -6,16 +6,25 @@ dependencies:
     - core.entity_view_mode.node.teaser
     - field.field.node.pembelajaran.body
     - field.field.node.pembelajaran.field_audience
+    - field.field.node.pembelajaran.field_cover
     - field.field.node.pembelajaran.field_departemen
     - field.field.node.pembelajaran.field_difficulty
     - field.field.node.pembelajaran.field_durasi
+    - field.field.node.pembelajaran.field_frekuensi_review
     - field.field.node.pembelajaran.field_jenis
+    - field.field.node.pembelajaran.field_owner
+    - field.field.node.pembelajaran.field_reviewer
     - field.field.node.pembelajaran.field_ringkasan
     - field.field.node.pembelajaran.field_slug_asal
     - field.field.node.pembelajaran.field_sumber
     - field.field.node.pembelajaran.field_tanggal
+    - field.field.node.pembelajaran.field_tanggal_review
     - field.field.node.pembelajaran.field_topik
+    - field.field.node.pembelajaran.field_versi
+    - field.field.node.pembelajaran.field_video
     - node.type.pembelajaran
+  module:
+    - user
 id: node.pembelajaran.teaser
 targetEntityType: node
 bundle: pembelajaran
@@ -50,12 +59,19 @@ hidden:
   body: true
   content_moderation_control: true
   field_audience: true
+  field_cover: true
   field_difficulty: true
   field_durasi: true
+  field_frekuensi_review: true
+  field_owner: true
+  field_reviewer: true
   field_slug_asal: true
   field_sumber: true
   field_tanggal: true
+  field_tanggal_review: true
   field_topik: true
+  field_versi: true
+  field_video: true
   langcode: true
   links: true
   search_api_excerpt: true

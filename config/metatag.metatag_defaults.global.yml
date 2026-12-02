@@ -7,5 +7,11 @@ _core:
 id: global
 label: Global
 tags:
+  description: 'Pusat pengetahuan internal organisasi: SOP, panduan kerja, FAQ, tutorial, dan template untuk pegawai.'
   canonical_url: '[current-page:url]'
   title: '[current-page:title] | [site:name]'
+  og_site_name: '[site:name]'
+  og_type: website
+  og_title: '[current-page:title]'
+  og_url: '[current-page:url]'
+  og_image: /themes/custom/kh_theme/branding/og-image.png

@@ -7,17 +7,24 @@ dependencies:
     - field.field.node.referensi.body
     - field.field.node.referensi.field_audience
     - field.field.node.referensi.field_callout
+    - field.field.node.referensi.field_cover
     - field.field.node.referensi.field_departemen
+    - field.field.node.referensi.field_frekuensi_review
     - field.field.node.referensi.field_jenis
     - field.field.node.referensi.field_nomor
+    - field.field.node.referensi.field_owner
+    - field.field.node.referensi.field_reviewer
     - field.field.node.referensi.field_ringkasan
     - field.field.node.referensi.field_slug_asal
     - field.field.node.referensi.field_sumber
     - field.field.node.referensi.field_tanggal
+    - field.field.node.referensi.field_tanggal_review
     - field.field.node.referensi.field_topik
     - field.field.node.referensi.field_versi
     - field.field.node.referensi.field_wajib
     - node.type.referensi
+  module:
+    - user
 id: node.referensi.teaser
 targetEntityType: node
 bundle: referensi
@@ -53,10 +60,15 @@ hidden:
   content_moderation_control: true
   field_audience: true
   field_callout: true
+  field_cover: true
+  field_frekuensi_review: true
   field_nomor: true
+  field_owner: true
+  field_reviewer: true
   field_slug_asal: true
   field_sumber: true
   field_tanggal: true
+  field_tanggal_review: true
   field_topik: true
   field_versi: true
   field_wajib: true

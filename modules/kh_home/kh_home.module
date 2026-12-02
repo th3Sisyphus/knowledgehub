@@ -2,8 +2,10 @@
 
 /**
  * @file
- * Beranda Knowledge Hub.
+ * Beranda Knowledge Hub: theme hook beranda dan sinonim pencarian.
  */
+
+use Drupal\search_api\Query\QueryInterface;
 
 /**
  * Implements hook_theme().
@@ -23,5 +25,96 @@ function kh_home_theme() {
       ],
       'template' => 'kh-home',
     ],
+    'kh_error' => [
+      'variables' => [
+        'code' => '',
+        'title_text' => '',
+        'text' => '',
+        'search_url' => '',
+        'areas' => [],
+        'login' => FALSE,
+      ],
+      'template' => 'kh-error',
+    ],
   ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() untuk user_login_form.
+ *
+ * Situs ini tidak memakai login pembaca. Catatan singkat menjelaskan bahwa
+ * halaman masuk hanya untuk pengelola konten, supaya pegawai tidak bingung.
+ */
+function kh_home_form_user_login_form_alter(&$form, $form_state) {
+  $form['kh_note'] = [
+    '#type' => 'html_tag',
+    '#tag' => 'p',
+    '#value' => 'Seluruh isi Knowledge Hub bisa dibaca tanpa masuk. Halaman ini hanya untuk pengelola konten.',
+    '#attributes' => ['class' => ['login-note']],
+    '#weight' => -10,
+  ];
+}
+
+/**
+ * Sinonim istilah pegawai ke istilah di konten (sama dengan SYNONYMS di prototipe).
+ */
+function kh_home_synonyms(): array {
+  return [
+    'dinas luar' => 'perjalanan dinas',
+    'perjalanan kantor' => 'perjalanan dinas',
+    'perdin' => 'perjalanan dinas',
+    'libur' => 'cuti',
+    'izin' => 'cuti',
+    'sistem error' => 'penggunaan sistem',
+    'aplikasi' => 'penggunaan sistem',
+    'formulir' => 'template',
+    'form' => 'template',
+    'onboarding' => 'rekrutmen',
+  ];
+}
+
+/**
+ * Implements hook_search_api_query_alter().
+ *
+ * Kata kunci yang cocok dengan sinonim diganti grup OR: kata asli ATAU istilah
+ * konten. Hasil pencarian asli tidak hilang. Hanya kata kunci berupa daftar
+ * term (mode parse "terms") yang diproses.
+ */
+function kh_home_search_api_query_alter(QueryInterface $query): void {
+  $keys = $query->getKeys();
+  if (!is_array($keys)) {
+    return;
+  }
+
+  $words = [];
+  foreach ($keys as $key => $value) {
+    if (is_int($key) && is_string($value)) {
+      $words[$key] = mb_strtolower($value);
+    }
+  }
+
+  foreach (kh_home_synonyms() as $alias => $target) {
+    $alias_words = explode(' ', $alias);
+    $count = count($alias_words);
+    $positions = array_keys($words);
+    foreach ($positions as $i => $start) {
+      $window = array_slice($positions, $i, $count);
+      if (count($window) < $count || array_map(fn($p) => $words[$p], $window) !== $alias_words) {
+        continue;
+      }
+      $original = ['#conjunction' => 'AND'];
+      foreach ($window as $p) {
+        $original[] = $keys[$p];
+        unset($keys[$p], $words[$p]);
+      }
+      $keys[$start] = [
+        '#conjunction' => 'OR',
+        $original,
+        ['#conjunction' => 'AND'] + explode(' ', $target),
+      ];
+      break;
+    }
+  }
+
+  $query->keys($keys);
 }

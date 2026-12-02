@@ -1,0 +1,25 @@
+uuid: 9e8a9220-09ea-4d6d-b5fd-4eb46af1884f
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_cover
+    - media.type.image
+    - node.type.bantuan
+id: node.bantuan.field_cover
+field_name: field_cover
+entity_type: node
+bundle: bantuan
+label: Cover
+description: 'Gambar sampul untuk kartu daftar dan halaman konten. Rasio 16:9. Teks alternatif wajib diisi.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    auto_create: false
+field_type: entity_reference

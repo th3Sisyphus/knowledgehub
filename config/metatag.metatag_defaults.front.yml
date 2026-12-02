@@ -7,5 +7,11 @@ _core:
 id: front
 label: 'Halaman depan'
 tags:
+  title: '[site:name] | Pusat Pengetahuan Internal'
+  description: 'Temukan SOP, panduan kerja, FAQ, tutorial, dan template untuk satu proses kerja di satu tempat.'
+  schema_web_site_type: WebSite
+  schema_web_site_name: '[site:name]'
+  schema_web_site_url: '[site:url]'
+  schema_web_site_potential_action: 'a:3:{s:5:"@type";s:12:"SearchAction";s:6:"target";a:2:{s:5:"@type";s:10:"EntryPoint";s:11:"urlTemplate";s:55:"[site:url]cari?search_api_fulltext={search_term_string}";}s:11:"query-input";s:32:"required name=search_term_string";}'
   canonical_url: '[site:url]'
   shortlink: '[site:url]'

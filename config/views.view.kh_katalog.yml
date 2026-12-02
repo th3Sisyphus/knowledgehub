@@ -112,7 +112,17 @@ display:
           preserve_facet_query_args: false
       relationships: {  }
       use_ajax: false
-      header: {  }
+      header:
+        result:
+          id: result
+          table: views
+          field: result
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: result
+          empty: false
+          content: '@total konten ditemukan'
       footer: {  }
       display_extenders: {  }
     cache_metadata:
@@ -179,7 +189,10 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            description: 'Template dan formulir siap isi untuk pekerjaan sehari-hari.'
       path: alat-kerja
     cache_metadata:
       max-age: -1
@@ -245,7 +258,10 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            description: 'Jawaban cepat untuk kendala kerja sehari-hari: FAQ dan troubleshooting.'
       path: bantuan
     cache_metadata:
       max-age: -1
@@ -330,7 +346,10 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            description: 'Cari SOP, panduan kerja, FAQ, tutorial, dan template di Knowledge Hub.'
       path: cari
     cache_metadata:
       max-age: -1
@@ -397,7 +416,10 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            description: 'Materi belajar untuk pegawai: tutorial dan video tutorial, dari tingkat dasar sampai lanjutan.'
       path: pembelajaran
     cache_metadata:
       max-age: -1
@@ -463,7 +485,10 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            description: 'Prosedur kerja baku: SOP, panduan kerja, dan checklist. Saring menurut departemen, audience, topik, dan jenis.'
       path: prosedur
     cache_metadata:
       max-age: -1
@@ -529,7 +554,10 @@ display:
         filters: false
         filter_groups: false
       display_description: ''
-      display_extenders: {  }
+      display_extenders:
+        metatag_display_extender:
+          metatags:
+            description: 'Referensi organisasi: knowledge article, kebijakan, glossary, dan studi kasus. Saring menurut departemen, audience, dan topik.'
       path: referensi
     cache_metadata:
       max-age: -1
