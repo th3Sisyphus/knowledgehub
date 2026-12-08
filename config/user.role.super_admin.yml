@@ -3,7 +3,7 @@ langcode: id
 status: true
 dependencies: {  }
 id: super_admin
-label: 'Super Admin'
+label: Administrator
 weight: 4
 is_admin: true
 permissions: {  }

@@ -4,16 +4,23 @@ status: true
 dependencies:
   config:
     - field.field.node.alat_kerja.body
+    - field.field.node.alat_kerja.field_cover
     - field.field.node.alat_kerja.field_departemen
+    - field.field.node.alat_kerja.field_frekuensi_review
     - field.field.node.alat_kerja.field_jenis
+    - field.field.node.alat_kerja.field_lampiran
+    - field.field.node.alat_kerja.field_owner
+    - field.field.node.alat_kerja.field_reviewer
     - field.field.node.alat_kerja.field_ringkasan
     - field.field.node.alat_kerja.field_slug_asal
     - field.field.node.alat_kerja.field_tanggal
+    - field.field.node.alat_kerja.field_tanggal_review
     - field.field.node.alat_kerja.field_topik
     - field.field.node.alat_kerja.field_versi
     - node.type.alat_kerja
   module:
     - datetime
+    - options
     - text
     - user
 id: node.alat_kerja.default
@@ -33,6 +40,15 @@ content:
     third_party_settings: {  }
     weight: -20
     region: content
+  field_cover:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
   field_departemen:
     type: entity_reference_label
     label: above
@@ -41,6 +57,13 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
+  field_frekuensi_review:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 33
+    region: content
   field_jenis:
     type: entity_reference_label
     label: above
@@ -48,6 +71,31 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_lampiran:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_owner:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 30
+    region: content
+  field_reviewer:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 31
     region: content
   field_ringkasan:
     type: string
@@ -75,6 +123,15 @@ content:
       format_type: medium
     third_party_settings: {  }
     weight: 20
+    region: content
+  field_tanggal_review:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 32
     region: content
   field_topik:
     type: entity_reference_label

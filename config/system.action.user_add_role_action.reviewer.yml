@@ -1,0 +1,14 @@
+uuid: ae77c5df-f82b-45a9-8903-ff48c9e7211f
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.reviewer
+  module:
+    - user
+id: user_add_role_action.reviewer
+label: 'Tambahkan peran Reviewer kepada pengguna yang dipilih'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: reviewer

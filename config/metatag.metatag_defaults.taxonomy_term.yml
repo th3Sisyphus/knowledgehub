@@ -7,6 +7,6 @@ _core:
 id: taxonomy_term
 label: 'Istilah taksonomi'
 tags:
+  description: 'Daftar konten Knowledge Hub dengan [term:vocabulary:name] [term:name].'
   canonical_url: '[term:url]'
-  description: '[term:description]'
   title: '[term:name] | [site:name]'

@@ -199,7 +199,7 @@ function kh_add_extra_fields() {
     ]);
   }
 
-  foreach (['prosedur', 'referensi', 'alat_kerja'] as $bundle) {
+  foreach (['prosedur', 'referensi', 'pembelajaran', 'bantuan', 'alat_kerja'] as $bundle) {
     kh_add_field($bundle, 'field_versi', 'string', 'Versi', [
       'weight' => 21,
       'storage_settings' => ['max_length' => 20],
@@ -241,9 +241,76 @@ function kh_add_extra_fields() {
   ]);
 }
 
+/**
+ * Field tata kelola di semua content type: Owner, Reviewer, Tanggal review,
+ * Review frequency. Author = pembuat node, Status = status moderasi,
+ * Versi = field_versi, Related content = blok Konten terkait.
+ */
+function kh_add_governance_fields($bundle) {
+  $user_field = function ($name, $label, $roles, $weight, $description) use ($bundle) {
+    kh_add_field($bundle, $name, 'entity_reference', $label, [
+      'required' => TRUE,
+      'weight' => $weight,
+      'description' => $description,
+      'storage_settings' => ['target_type' => 'user'],
+      'field_settings' => [
+        'handler' => 'default:user',
+        'handler_settings' => [
+          'target_bundles' => NULL,
+          'include_anonymous' => FALSE,
+          'filter' => ['type' => 'role', 'role' => array_combine($roles, $roles)],
+          'sort' => ['field' => 'name', 'direction' => 'asc'],
+          'auto_create' => FALSE,
+        ],
+      ],
+      'widget' => 'options_select',
+      'formatter' => 'entity_reference_label',
+      'formatter_settings' => ['link' => FALSE],
+    ]);
+
+    // Field yang sudah ada tidak diubah oleh kh_add_field. Samakan pilihan role dan keterangannya.
+    $field = FieldConfig::loadByName('node', $bundle, $name);
+    $settings = $field->getSettings();
+    $settings['handler_settings']['filter']['role'] = array_combine($roles, $roles);
+    $field->setSettings($settings);
+    $field->setDescription($description);
+    $field->save();
+  };
+
+  $user_field('field_owner', 'Owner', ['author', 'content_admin', 'super_admin'], 30,
+    'Penanggung jawab isi konten. Hanya akun Author, Admin, atau Administrator.');
+  $user_field('field_reviewer', 'Reviewer', ['reviewer'], 31,
+    'Peninjau konten sebelum terbit dan saat review berkala. Hanya akun Reviewer.');
+
+  kh_add_field($bundle, 'field_tanggal_review', 'datetime', 'Tanggal review', [
+    'required' => TRUE,
+    'weight' => 32,
+    'description' => 'Batas konten ini harus ditinjau ulang.',
+    'storage_settings' => ['datetime_type' => 'date'],
+    'widget' => 'datetime_default',
+    'formatter' => 'datetime_default',
+    'formatter_settings' => ['format_type' => 'medium'],
+  ]);
+
+  kh_add_field($bundle, 'field_frekuensi_review', 'list_string', 'Review frequency', [
+    'required' => TRUE,
+    'weight' => 33,
+    'description' => 'Seberapa sering konten ditinjau ulang.',
+    'storage_settings' => ['allowed_values' => [
+      'bulanan' => 'Bulanan',
+      'triwulanan' => 'Triwulanan',
+      'semester' => 'Semester',
+      'tahunan' => 'Tahunan',
+    ]],
+    'widget' => 'options_select',
+    'formatter' => 'list_default',
+  ]);
+}
+
 foreach ($content_types as $bundle => $label) {
   kh_create_content_type($bundle, $label);
   kh_add_shared_fields($bundle, $label);
+  kh_add_governance_fields($bundle);
 }
 kh_add_extra_fields();
 

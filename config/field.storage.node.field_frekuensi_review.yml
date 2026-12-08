@@ -1,0 +1,33 @@
+uuid: 39006307-56a7-4ea0-a982-68e63e1d7952
+langcode: id
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_frekuensi_review
+field_name: field_frekuensi_review
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: bulanan
+      label: Bulanan
+    -
+      value: triwulanan
+      label: Triwulanan
+    -
+      value: semester
+      label: Semester
+    -
+      value: tahunan
+      label: Tahunan
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -5,15 +5,22 @@ dependencies:
   config:
     - field.field.node.bantuan.body
     - field.field.node.bantuan.field_callout
+    - field.field.node.bantuan.field_cover
     - field.field.node.bantuan.field_departemen
+    - field.field.node.bantuan.field_frekuensi_review
     - field.field.node.bantuan.field_jenis
+    - field.field.node.bantuan.field_owner
+    - field.field.node.bantuan.field_reviewer
     - field.field.node.bantuan.field_ringkasan
     - field.field.node.bantuan.field_slug_asal
     - field.field.node.bantuan.field_tanggal
+    - field.field.node.bantuan.field_tanggal_review
     - field.field.node.bantuan.field_topik
+    - field.field.node.bantuan.field_versi
     - node.type.bantuan
   module:
     - datetime
+    - options
     - text
     - user
 id: node.bantuan.default
@@ -40,6 +47,15 @@ content:
     third_party_settings: {  }
     weight: 24
     region: content
+  field_cover:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
   field_departemen:
     type: entity_reference_label
     label: above
@@ -48,6 +64,13 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
+  field_frekuensi_review:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 33
+    region: content
   field_jenis:
     type: entity_reference_label
     label: above
@@ -55,6 +78,22 @@ content:
       link: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_owner:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 30
+    region: content
+  field_reviewer:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 31
     region: content
   field_ringkasan:
     type: string
@@ -83,6 +122,15 @@ content:
     third_party_settings: {  }
     weight: 20
     region: content
+  field_tanggal_review:
+    type: datetime_default
+    label: above
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 32
+    region: content
   field_topik:
     type: entity_reference_label
     label: above
@@ -90,6 +138,15 @@ content:
       link: true
     third_party_settings: {  }
     weight: 3
+    region: content
+  field_versi:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 21
     region: content
   links:
     settings: {  }

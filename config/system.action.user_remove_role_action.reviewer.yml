@@ -1,0 +1,14 @@
+uuid: 45e32b9c-8def-4783-8c6e-5ee2eaec4994
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.reviewer
+  module:
+    - user
+id: user_remove_role_action.reviewer
+label: 'Hapus peran Reviewer dari pengguna yang dipilih'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: reviewer

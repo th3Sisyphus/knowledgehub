@@ -1,0 +1,14 @@
+uuid: 14174f39-68c0-4dcc-b47e-e1e917d99e25
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.content_admin
+  module:
+    - user
+id: user_add_role_action.content_admin
+label: 'Tambahkan peran Admin kepada pengguna yang dipilih'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: content_admin

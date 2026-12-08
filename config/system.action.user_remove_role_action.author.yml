@@ -1,0 +1,14 @@
+uuid: ce98a5ac-ce69-4e9a-a14d-08208a93a23e
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.author
+  module:
+    - user
+id: user_remove_role_action.author
+label: 'Hapus peran Author dari pengguna yang dipilih'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: author

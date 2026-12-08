@@ -1,0 +1,16 @@
+uuid: be94a49b-e3d8-48af-bd15-29447ab50c2d
+langcode: id
+status: true
+dependencies:
+  module:
+    - media
+  enforced:
+    module:
+      - media_library
+_core:
+  default_config_hash: h9eGjVAfAa4nod-BMI9TzN2uZwl7_WhRYREJZlOC6fs
+id: media.media_library
+label: 'Pustaka media'
+description: null
+targetEntityType: media
+cache: true

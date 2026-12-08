@@ -6,8 +6,8 @@ name: 'Knowledge Hub'
 mail: admin@example.com
 slogan: 'Pusat Pengetahuan Internal'
 page:
-  403: ''
-  404: ''
+  403: /akses-ditolak
+  404: /tidak-ditemukan
   front: /beranda
 admin_compact_mode: false
 weight_select_max: 100

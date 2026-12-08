@@ -32,7 +32,7 @@ kh_theme_expect_all($home, [
   'Temukan jawaban untuk',
   'id="theme-toggle"',
   'class="site-branding"',
-  'class="hero blob-field"',
+  'class="hero"',
   'Baru diperbarui',
   'Jelajahi lima area',
 ], 'beranda', $bad);
@@ -63,6 +63,32 @@ kh_theme_expect_all($node, [
   'class="page-title"',
   'class="layout layout--node',
 ], 'halaman konten', $bad);
+
+// ---- Remah roti: jalur penuh, butir terakhir bukan tautan.
+kh_theme_expect_all($node, [
+  '<nav class="breadcrumb"',
+  '<a href="/prosedur">Prosedur</a>',
+  '"@type":"BreadcrumbList"',
+], 'remah roti halaman konten', $bad);
+// Judul node bisa berubah saat pemeriksaan lain mengimpor ulang, jadi yang
+// diperiksa polanya: butir terakhir berupa teks, bukan tautan.
+if (!preg_match('#<li><span class="breadcrumb-current" aria-current="page">[^<]+</span></li>\s*</ol>#', $node)) {
+  $bad[] = 'remah roti: butir terakhir harus teks tanpa tautan di akhir daftar';
+}
+if (substr_count($node, 'aria-current="page"') !== 1) {
+  $bad[] = 'remah roti harus menandai satu halaman sekarang saja';
+}
+// Beranda tidak memakai remah roti.
+if (strpos($home, '<nav class="breadcrumb"') !== FALSE) {
+  $bad[] = 'beranda tidak boleh punya remah roti';
+}
+// Halaman daftar dan halaman term juga punya jalur.
+$term = kh_check_page('/topik/cuti', $bad);
+kh_theme_expect_all($term, [
+  '<a href="/">Beranda</a>',
+  '<span class="breadcrumb-step">Topik</span>',
+  '<span class="breadcrumb-current" aria-current="page">Cuti</span>',
+], 'remah roti halaman term', $bad);
 
 $heading_count = substr_count($node, '<h1');
 if ($heading_count !== 1) {

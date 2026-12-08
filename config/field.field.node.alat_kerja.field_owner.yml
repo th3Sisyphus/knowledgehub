@@ -1,0 +1,33 @@
+uuid: e55deabe-0811-4cb9-b416-29ff3f5784f4
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_owner
+    - node.type.alat_kerja
+id: node.alat_kerja.field_owner
+field_name: field_owner
+entity_type: node
+bundle: alat_kerja
+label: Owner
+description: 'Penanggung jawab isi konten. Hanya akun Author, Admin, atau Administrator.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    filter:
+      type: role
+      role:
+        author: author
+        content_admin: content_admin
+        super_admin: super_admin
+    include_anonymous: false
+field_type: entity_reference

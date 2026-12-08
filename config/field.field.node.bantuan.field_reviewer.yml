@@ -1,0 +1,31 @@
+uuid: b5b96b57-d13f-47d6-8534-05c0e9e559a6
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reviewer
+    - node.type.bantuan
+id: node.bantuan.field_reviewer
+field_name: field_reviewer
+entity_type: node
+bundle: bantuan
+label: Reviewer
+description: 'Peninjau konten sebelum terbit dan saat review berkala. Hanya akun Reviewer.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    filter:
+      type: role
+      role:
+        reviewer: reviewer
+    include_anonymous: false
+field_type: entity_reference

@@ -1,0 +1,40 @@
+uuid: 50888328-0718-445b-ba25-9a6e4b98a22b
+langcode: id
+status: true
+dependencies:
+  config:
+    - node.type.alat_kerja
+    - node.type.bantuan
+    - node.type.pembelajaran
+    - node.type.prosedur
+    - node.type.referensi
+    - workflows.workflow.kh_editorial
+  module:
+    - content_moderation
+    - navigation
+    - node
+    - scheduler
+    - system
+id: publisher
+label: Publisher
+weight: 9
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'access navigation'
+  - 'edit any alat_kerja content'
+  - 'edit any bantuan content'
+  - 'edit any pembelajaran content'
+  - 'edit any prosedur content'
+  - 'edit any referensi content'
+  - 'schedule publishing of nodes'
+  - 'use kh_editorial transition archive'
+  - 'use kh_editorial transition publish'
+  - 'use kh_editorial transition restore'
+  - 'use kh_editorial transition send_back'
+  - 'view all revisions'
+  - 'view any unpublished content'
+  - 'view latest version'
+  - 'view scheduled content'
+  - 'view the administration theme'

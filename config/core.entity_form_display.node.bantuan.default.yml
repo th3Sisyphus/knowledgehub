@@ -5,18 +5,27 @@ dependencies:
   config:
     - field.field.node.bantuan.body
     - field.field.node.bantuan.field_callout
+    - field.field.node.bantuan.field_cover
     - field.field.node.bantuan.field_departemen
+    - field.field.node.bantuan.field_frekuensi_review
     - field.field.node.bantuan.field_jenis
+    - field.field.node.bantuan.field_owner
+    - field.field.node.bantuan.field_reviewer
     - field.field.node.bantuan.field_ringkasan
     - field.field.node.bantuan.field_slug_asal
     - field.field.node.bantuan.field_tanggal
+    - field.field.node.bantuan.field_tanggal_review
     - field.field.node.bantuan.field_topik
+    - field.field.node.bantuan.field_versi
     - node.type.bantuan
     - workflows.workflow.kh_editorial
   module:
     - content_moderation
     - datetime
+    - media_library
     - path
+    - scheduler
+    - scheduler_content_moderation_integration
     - text
 id: node.bantuan.default
 targetEntityType: node
@@ -47,15 +56,41 @@ content:
       rows: 3
       placeholder: ''
     third_party_settings: {  }
+  field_cover:
+    type: media_library_widget
+    weight: 6
+    region: content
+    settings:
+      media_types:
+        - image
+    third_party_settings: {  }
   field_departemen:
     type: options_select
     weight: 2
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_frekuensi_review:
+    type: options_select
+    weight: 33
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_jenis:
     type: options_select
     weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_owner:
+    type: options_select
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_reviewer:
+    type: options_select
+    weight: 31
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -81,11 +116,25 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_tanggal_review:
+    type: datetime_default
+    weight: 32
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_topik:
     type: options_select
     weight: 3
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_versi:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   langcode:
     type: language_select
@@ -103,6 +152,28 @@ content:
   path:
     type: path
     weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_on:
+    type: datetime_timestamp_no_default
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_state:
+    type: scheduler_moderation
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -130,6 +201,18 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  unpublish_on:
+    type: datetime_timestamp_no_default
+    weight: 52
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  unpublish_state:
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   promote: true

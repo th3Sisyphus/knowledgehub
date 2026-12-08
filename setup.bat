@@ -6,7 +6,7 @@ rem Aman dijalankan ulang. Pertama kali butuh sekitar 5 sampai 10 menit.
 cd /d "%~dp0"
 title Knowledge Hub - setup
 
-set "DOCKER_BIN=D:\Docker\resources\bin"
+set "DOCKER_BIN=%ProgramFiles%\Docker\Docker\resources\bin"
 if exist "%DOCKER_BIN%\docker.exe" set "PATH=%PATH%;%DOCKER_BIN%"
 
 echo.
@@ -18,7 +18,7 @@ docker info >nul 2>&1
 if not errorlevel 1 goto :docker_siap
 
 echo Docker Desktop belum jalan. Menyalakan, tunggu sebentar...
-start "" "D:\Docker\Docker Desktop.exe"
+start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
 set /a tunggu=0
 
 :tunggu_docker

@@ -15,6 +15,9 @@ label: 'Editorial Knowledge Hub'
 type: content_moderation
 type_settings:
   states:
+    approved:
+      label: Approved
+      weight: 4
     archived:
       label: Archived
       weight: 3
@@ -37,22 +40,22 @@ type_settings:
       default_revision: true
   transitions:
     approve:
-      label: 'Setujui (Publish)'
+      label: 'Setujui (siap terbit)'
       from:
         - in_review
-      to: published
+      to: approved
       weight: 3
     archive:
-      label: Arsipkan
+      label: 'Tarik (Arsipkan)'
       from:
         - published
       to: archived
-      weight: 6
-    archive_review:
-      label: 'Arsipkan dari Review'
+      weight: 7
+    publish:
+      label: Terbitkan
       from:
-        - in_review
-      to: archived
+        - approved
+      to: published
       weight: 5
     reject:
       label: 'Kembalikan ke Draft'
@@ -65,7 +68,7 @@ type_settings:
       from:
         - archived
       to: draft
-      weight: 7
+      weight: 8
     revise:
       label: 'Revisi konten terbit'
       from:
@@ -78,6 +81,12 @@ type_settings:
         - draft
       to: draft
       weight: 0
+    send_back:
+      label: 'Kembalikan ke Draft'
+      from:
+        - approved
+      to: draft
+      weight: 6
     submit_review:
       label: 'Kirim ke Review'
       from:

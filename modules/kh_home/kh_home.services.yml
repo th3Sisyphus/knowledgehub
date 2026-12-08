@@ -1,0 +1,7 @@
+services:
+  # Prioritas harus di atas taxonomy_term.breadcrumb (1024) dan pembangun
+  # bawaan berbasis alamat (0), kalau tidak halaman term hanya dapat "Beranda".
+  kh_home.breadcrumb:
+    class: Drupal\kh_home\KhBreadcrumbBuilder
+    tags:
+      - { name: breadcrumb_builder, priority: 1100 }

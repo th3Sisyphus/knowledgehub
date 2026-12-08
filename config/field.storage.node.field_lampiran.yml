@@ -1,0 +1,20 @@
+uuid: 4b9b67aa-9d13-4a32-a042-5db91598f4c0
+langcode: id
+status: true
+dependencies:
+  module:
+    - media
+    - node
+id: node.field_lampiran
+field_name: field_lampiran
+entity_type: node
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

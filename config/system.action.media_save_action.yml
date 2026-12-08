@@ -1,0 +1,13 @@
+uuid: cfa39631-ddbf-47a4-a140-b0e0fb2a51c8
+langcode: id
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: VVyUA6PIaVeGtcIbgEWqJ6SYDiJdReBeojFswURFpKs
+id: media_save_action
+label: 'Simpan media'
+type: media
+plugin: 'entity:save_action:media'
+configuration: {  }

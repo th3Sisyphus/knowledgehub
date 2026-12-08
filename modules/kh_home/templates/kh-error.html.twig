@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Halaman 404 dan 403: kode, penjelasan, kotak cari, dan tautan area.
+ *
+ * Variabel: code, title_text, text, search_url, areas, login.
+ */
+#}
+<div class="error-page">
+  <span class="error-code" aria-hidden="true">{{ code }}</span>
+  <h1>{{ title_text }}</h1>
+  <p>{{ text }}</p>
+
+  <form class="hero-search" action="{{ search_url }}" method="get" role="search" aria-label="Cari dari halaman {{ code }}">
+    <label for="q-error" class="visually-hidden">Cari di Knowledge Hub</label>
+    <input id="q-error" name="search_api_fulltext" type="search" placeholder="Kata kunci">
+    <button class="button button--primary" type="submit">Cari</button>
+  </form>
+
+  <nav class="error-actions" aria-label="Area konten">
+    {% for area in areas %}<a class="chip" href="{{ area.url }}">{{ area.label }}</a>{% endfor %}
+  </nav>
+
+  {% if login %}
+    <p class="login-note">Punya akun pengelola? <a href="{{ path('user.login') }}">Masuk di sini</a>.</p>
+  {% endif %}
+</div>

@@ -1,0 +1,26 @@
+{#
+  Remah roti Knowledge Hub. Jalur dibangun Drupal\kh_home\KhBreadcrumbBuilder.
+  Butir tanpa alamat adalah halaman sekarang: dicetak sebagai teks, bukan tautan,
+  dan ditandai aria-current="page". Pemisah chevron murni CSS (::before).
+#}
+{% if breadcrumb %}
+  <nav class="breadcrumb" aria-label="Remah roti">
+    <ol>
+      {% for item in breadcrumb %}
+        <li>
+          {%- if item.url -%}
+            <a href="{{ item.url }}">{{ item.text }}</a>
+          {%- elseif loop.last -%}
+            <span class="breadcrumb-current" aria-current="page">{{ item.text }}</span>
+          {%- else -%}
+            {# Butir tengah tanpa halaman sendiri, misalnya "Topik". Bukan halaman sekarang. #}
+            <span class="breadcrumb-step">{{ item.text }}</span>
+          {%- endif -%}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% if kh_breadcrumb_jsonld %}
+    <script type="application/ld+json">{{ kh_breadcrumb_jsonld }}</script>
+  {% endif %}
+{% endif %}

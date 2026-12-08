@@ -5,21 +5,31 @@ dependencies:
   config:
     - field.field.node.pembelajaran.body
     - field.field.node.pembelajaran.field_audience
+    - field.field.node.pembelajaran.field_cover
     - field.field.node.pembelajaran.field_departemen
     - field.field.node.pembelajaran.field_difficulty
     - field.field.node.pembelajaran.field_durasi
+    - field.field.node.pembelajaran.field_frekuensi_review
     - field.field.node.pembelajaran.field_jenis
+    - field.field.node.pembelajaran.field_owner
+    - field.field.node.pembelajaran.field_reviewer
     - field.field.node.pembelajaran.field_ringkasan
     - field.field.node.pembelajaran.field_slug_asal
     - field.field.node.pembelajaran.field_sumber
     - field.field.node.pembelajaran.field_tanggal
+    - field.field.node.pembelajaran.field_tanggal_review
     - field.field.node.pembelajaran.field_topik
+    - field.field.node.pembelajaran.field_versi
+    - field.field.node.pembelajaran.field_video
     - node.type.pembelajaran
     - workflows.workflow.kh_editorial
   module:
     - content_moderation
     - datetime
+    - media_library
     - path
+    - scheduler
+    - scheduler_content_moderation_integration
     - text
 id: node.pembelajaran.default
 targetEntityType: node
@@ -48,6 +58,14 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_cover:
+    type: media_library_widget
+    weight: 6
+    region: content
+    settings:
+      media_types:
+        - image
+    third_party_settings: {  }
   field_departemen:
     type: options_select
     weight: 2
@@ -67,9 +85,27 @@ content:
     settings:
       placeholder: ''
     third_party_settings: {  }
+  field_frekuensi_review:
+    type: options_select
+    weight: 33
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_jenis:
     type: options_select
     weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_owner:
+    type: options_select
+    weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_reviewer:
+    type: options_select
+    weight: 31
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -103,11 +139,33 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_tanggal_review:
+    type: datetime_default
+    weight: 32
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_topik:
     type: options_select
     weight: 3
     region: content
     settings: {  }
+    third_party_settings: {  }
+  field_versi:
+    type: string_textfield
+    weight: 21
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_video:
+    type: media_library_widget
+    weight: 8
+    region: content
+    settings:
+      media_types:
+        - remote_video
     third_party_settings: {  }
   langcode:
     type: language_select
@@ -125,6 +183,28 @@ content:
   path:
     type: path
     weight: 30
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_on:
+    type: datetime_timestamp_no_default
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  publish_state:
+    type: scheduler_moderation
+    weight: 51
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  scheduler_settings:
+    weight: 50
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  simple_sitemap:
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -152,6 +232,18 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  unpublish_on:
+    type: datetime_timestamp_no_default
+    weight: 52
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  unpublish_state:
+    type: scheduler_moderation
+    weight: 53
+    region: content
+    settings: {  }
     third_party_settings: {  }
 hidden:
   promote: true

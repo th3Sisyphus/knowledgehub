@@ -76,7 +76,10 @@ function kh_setup_aliases($bundles) {
  * Semua tipe memakai Ringkasan sebagai meta description.
  */
 function kh_metatag_tags($schema_type) {
-  $tags = ['description' => '[node:field_ringkasan]'];
+  $tags = [
+    'description' => '[node:field_ringkasan]',
+    'og_description' => '[node:field_ringkasan]',
+  ];
 
   if ($schema_type === 'Article') {
     $tags['schema_article_type'] = 'Article';

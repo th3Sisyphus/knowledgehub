@@ -1,6 +1,6 @@
 name: 'Knowledge Hub Workflow'
 type: module
-description: 'Mengunci form edit untuk role Auditor: hanya status moderasi dan catatan revisi yang bisa diubah.'
+description: 'Mengunci form edit untuk Reviewer dan Publisher (hanya status moderasi, catatan revisi, dan jadwal terbit yang terbuka) serta laporan audit akses untuk Auditor.'
 package: Knowledge Hub
 core_version_requirement: ^11
 dependencies:

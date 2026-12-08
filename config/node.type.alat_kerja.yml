@@ -1,7 +1,16 @@
 uuid: 1a1bbb23-3f76-4e0f-8c21-d68dce111373
 langcode: id
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - scheduler
+third_party_settings:
+  scheduler:
+    publish_enable: true
+    publish_past_date: error
+    publish_required: false
+    unpublish_enable: true
+    unpublish_required: false
 name: 'Alat Kerja'
 type: alat_kerja
 description: 'Konten grup Alat Kerja.'

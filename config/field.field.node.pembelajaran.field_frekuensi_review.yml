@@ -1,0 +1,21 @@
+uuid: 6da64b15-cdd5-4dbf-94e0-892134f3edff
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_frekuensi_review
+    - node.type.pembelajaran
+  module:
+    - options
+id: node.pembelajaran.field_frekuensi_review
+field_name: field_frekuensi_review
+entity_type: node
+bundle: pembelajaran
+label: 'Review frequency'
+description: 'Seberapa sering konten ditinjau ulang.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

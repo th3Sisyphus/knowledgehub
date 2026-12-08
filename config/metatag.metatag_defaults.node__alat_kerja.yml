@@ -5,6 +5,7 @@ dependencies: {  }
 id: node__alat_kerja
 label: 'Content: alat_kerja'
 tags:
+  og_description: '[node:field_ringkasan]'
   description: '[node:field_ringkasan]'
   schema_web_page_type: WebPage
   schema_web_page_description: '[node:field_ringkasan]'

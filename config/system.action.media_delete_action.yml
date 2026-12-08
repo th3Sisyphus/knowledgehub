@@ -1,0 +1,13 @@
+uuid: 8612db67-808f-453d-84ce-7adb16a117dc
+langcode: id
+status: true
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: FrZy1tmuXJcOxhXlBoI1Hsnen5TT-9OCC1iolWH84go
+id: media_delete_action
+label: 'Hapus media'
+type: media
+plugin: 'entity:delete_action:media'
+configuration: {  }

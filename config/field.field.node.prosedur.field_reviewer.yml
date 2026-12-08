@@ -1,0 +1,31 @@
+uuid: 24aafb1a-c86f-4bc7-a704-23a3f2565bfc
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_reviewer
+    - node.type.prosedur
+id: node.prosedur.field_reviewer
+field_name: field_reviewer
+entity_type: node
+bundle: prosedur
+label: Reviewer
+description: 'Peninjau konten sebelum terbit dan saat review berkala. Hanya akun Reviewer.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    filter:
+      type: role
+      role:
+        reviewer: reviewer
+    include_anonymous: false
+field_type: entity_reference

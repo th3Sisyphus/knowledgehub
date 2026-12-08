@@ -1,0 +1,14 @@
+uuid: 9a2574a9-2ffd-4f83-8859-6ae94abcf006
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.publisher
+  module:
+    - user
+id: user_remove_role_action.publisher
+label: 'Hapus peran Publisher dari pengguna yang dipilih'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: publisher

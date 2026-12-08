@@ -1,0 +1,13 @@
+uuid: 503b0a04-f2b1-46c5-8ee9-8aca8535a3c2
+langcode: id
+status: false
+dependencies:
+  config:
+    - simple_sitemap.type.index
+_core:
+  default_config_hash: WffB95XdMvoUEvymTyLFLB-Q_JnCbbjy9Kj7TvlzN9s
+id: index
+label: 'Indeks peta situs'
+description: 'Indeks peta situs yang mencantumkan semua peta situs lainnya - berguna jika terdapat setidaknya dua peta situs lain. Dalam kebanyakan kasus, peta situs ini sebaiknya berada di urutan terakhir dalam antrean pembuatan dan ditetapkan sebagai peta situs bawaan.'
+type: index
+weight: 1000

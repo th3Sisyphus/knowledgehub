@@ -1,0 +1,19 @@
+uuid: 142a8141-8245-488a-b078-5feed1a516b3
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_versi
+    - node.type.pembelajaran
+id: node.pembelajaran.field_versi
+field_name: field_versi
+entity_type: node
+bundle: pembelajaran
+label: Versi
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

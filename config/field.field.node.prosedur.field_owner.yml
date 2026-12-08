@@ -1,0 +1,33 @@
+uuid: 5e9aece2-f87c-46d1-b37f-b89e5be0829c
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_owner
+    - node.type.prosedur
+id: node.prosedur.field_owner
+field_name: field_owner
+entity_type: node
+bundle: prosedur
+label: Owner
+description: 'Penanggung jawab isi konten. Hanya akun Author, Admin, atau Administrator.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    filter:
+      type: role
+      role:
+        author: author
+        content_admin: content_admin
+        super_admin: super_admin
+    include_anonymous: false
+field_type: entity_reference

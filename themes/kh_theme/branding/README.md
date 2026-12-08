@@ -12,4 +12,9 @@
 | `og-image.svg` / `.png` | Pratinjau tautan (1200x630) |
 
 Aturan: ruang kosong di sekeliling simbol minimal setinggi huruf K, simbol minimal 24px, jangan diputar atau diberi efek.
-Favicon dan OG dipasang oleh `kh_theme_page_attachments_alter()` di `kh_theme.theme`.
+Favicon SVG diatur lewat `config/kh_theme.settings.yml`. Ikon PNG dan apple-touch-icon
+dipasang di `templates/html.html.twig`. Gambar OG diatur lewat modul metatag
+(`config/metatag.metatag_defaults.global.yml`).
+
+Font: Inter (SIL Open Font License 1.1), berkas woff2 ada di `../fonts/`
+beserta `../fonts/LICENSE.txt`. Tidak ada permintaan ke Google Fonts saat situs dibuka.

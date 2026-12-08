@@ -1,0 +1,21 @@
+uuid: ef348558-b7e8-4090-9442-e715f655b336
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_tanggal_review
+    - node.type.alat_kerja
+  module:
+    - datetime
+id: node.alat_kerja.field_tanggal_review
+field_name: field_tanggal_review
+entity_type: node
+bundle: alat_kerja
+label: 'Tanggal review'
+description: 'Batas konten ini harus ditinjau ulang.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

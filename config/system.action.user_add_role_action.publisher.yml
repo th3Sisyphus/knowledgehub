@@ -1,0 +1,14 @@
+uuid: 8f130248-001f-46aa-ba1c-3e4355cf9033
+langcode: id
+status: true
+dependencies:
+  config:
+    - user.role.publisher
+  module:
+    - user
+id: user_add_role_action.publisher
+label: 'Tambahkan peran Publisher kepada pengguna yang dipilih'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: publisher

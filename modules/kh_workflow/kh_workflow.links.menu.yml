@@ -1,0 +1,6 @@
+kh_workflow.audit_akses:
+  title: 'Audit akses'
+  description: 'Tinjau akun, role, izin, dan akun yang tidak aktif.'
+  route_name: kh_workflow.audit_akses
+  parent: system.admin_reports
+  weight: -5

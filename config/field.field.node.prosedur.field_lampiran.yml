@@ -1,0 +1,25 @@
+uuid: 3a57cf99-cfad-4413-9411-de39ed3946cd
+langcode: id
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lampiran
+    - media.type.document
+    - node.type.prosedur
+id: node.prosedur.field_lampiran
+field_name: field_lampiran
+entity_type: node
+bundle: prosedur
+label: Lampiran
+description: 'Berkas pendukung (pdf, docx, xlsx, pptx).'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      document: document
+    auto_create: false
+field_type: entity_reference

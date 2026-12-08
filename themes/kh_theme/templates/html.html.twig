@@ -3,6 +3,10 @@
   <head>
     <head-placeholder token="{{ placeholder_token }}">
     <title>{{ head_title|safe_join(' | ') }}</title>
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
+    {# Ikon dari folder branding tema. Favicon SVG dipasang lewat kh_theme.settings. #}
+    <link rel="icon" type="image/png" sizes="32x32" href="/themes/custom/kh_theme/branding/favicon-32.png">
+    <link rel="apple-touch-icon" href="/themes/custom/kh_theme/branding/apple-touch-icon.png">
     <css-placeholder token="{{ placeholder_token }}">
     <js-placeholder token="{{ placeholder_token }}">
     <script>document.documentElement.dataset.theme = localStorage.getItem("kh-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");</script>

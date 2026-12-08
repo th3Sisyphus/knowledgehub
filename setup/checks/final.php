@@ -4,9 +4,9 @@
  * Pemeriksaan hasil review akhir:
  * 1. Impor ulang tidak menimpa edit.
  * 2. Ganti judul tidak mematikan alamat lama.
- * 3. Admin bisa bekerja pada konten seed.
+ * 3. Author bisa bekerja pada konten seed dan Draft miliknya.
  * 4. Kueri pendek mempersempit hasil.
- * 5. Admin dan Auditor punya akses navigasi.
+ * 5. Semua role kerja punya akses navigasi.
  *
  * Mencetak OK bila lulus, selain itu daftar masalah.
  */
@@ -86,19 +86,25 @@ function kh_check_old_url_survives(&$bad) {
 }
 
 /**
- * 3. demo_admin boleh mengedit konten seed (Published dan Draft).
+ * 3. rina (Author) boleh mengedit konten seed miliknya (Published) dan Draft miliknya.
  */
 function kh_check_admin_can_edit_seed(&$bad) {
-  $admin = user_load_by_name('demo_admin');
+  $author = user_load_by_name('rina');
   $published = kh_check_node('sop-perjalanan-dinas');
-  $draft = kh_check_node('sop-lembur');
+  if (!$author) {
+    $bad[] = 'akun rina tidak ada';
+    return;
+  }
 
-  if ($admin && !$published->access('update', $admin)) {
-    $bad[] = 'demo_admin tidak bisa mengedit konten Published seed';
+  if (!$published->access('update', $author)) {
+    $bad[] = 'rina tidak bisa mengedit konten Published seed';
   }
-  if ($admin && !$draft->access('update', $admin)) {
-    $bad[] = 'demo_admin tidak bisa mengedit Draft seed';
+
+  $draft = kh_check_temp_node('Uji Draft Milik Rina', 'draft', $author->id());
+  if (!$draft->access('update', $author)) {
+    $bad[] = 'rina tidak bisa mengedit Draft miliknya';
   }
+  $draft->delete();
 }
 
 /**
@@ -117,7 +123,7 @@ function kh_check_short_query(&$bad) {
 }
 
 /**
- * 5. Admin dan Auditor punya izin yang dibutuhkan untuk membuka panel admin.
+ * 5. Semua role kerja punya izin yang dibutuhkan untuk membuka panel admin.
  */
 function kh_check_navigation_permissions(&$bad) {
   $required = [
@@ -126,7 +132,7 @@ function kh_check_navigation_permissions(&$bad) {
     'view the administration theme',
   ];
 
-  foreach (['kh_admin', 'auditor'] as $role_id) {
+  foreach (['author', 'reviewer', 'publisher', 'auditor'] as $role_id) {
     $role = \Drupal\user\Entity\Role::load($role_id);
     foreach ($required as $permission) {
       if (!$role->hasPermission($permission)) {
