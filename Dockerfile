@@ -7,6 +7,7 @@ RUN composer require --no-interaction \
       drupal/facets \
       drupal/metatag \
       drupal/scheduler \
+      drupal/scheduler_content_moderation_integration \
       drupal/schema_metatag \
       drupal/search_api \
       drupal/simple_sitemap \
