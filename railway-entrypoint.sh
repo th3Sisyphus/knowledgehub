@@ -38,4 +38,8 @@ chown www-data:www-data "$SITE/settings.php"
 mkdir -p "$SITE/files"
 chown -R www-data:www-data "$SITE/files"
 
+# Error "More than one MPM loaded": sisakan hanya mpm_prefork (dipakai mod_php).
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+[ -e /etc/apache2/mods-enabled/mpm_prefork.load ] || a2enmod mpm_prefork
+
 exec docker-php-entrypoint "$@"
