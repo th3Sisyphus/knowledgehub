@@ -1,8 +1,17 @@
 FROM drupal:11-apache
 
-# Drush untuk perintah CLI (di docker-compose ini dipasang manual lewat volume).
-# Jika setup/ butuh modul lain, tambahkan di baris require ini.
-RUN composer require drush/drush --no-interaction \
+# Drush dan modul contrib yang dibutuhkan config/ (core.extension.yml).
+# Modul lain yang hilang? Tambahkan di baris require ini.
+RUN composer require --no-interaction \
+      drush/drush \
+      drupal/facets \
+      drupal/metatag \
+      drupal/scheduler \
+      drupal/schema_metatag \
+      drupal/search_api \
+      drupal/simple_sitemap \
+      drupal/token \
+      drupal/pathauto \
     && ln -s /opt/drupal/vendor/bin/drush /usr/local/bin/drush
 
 # Batas memori PHP sama seperti docker-compose.yml.
