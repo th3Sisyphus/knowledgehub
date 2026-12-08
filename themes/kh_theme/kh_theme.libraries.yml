@@ -8,6 +8,7 @@ global:
     js/facets.js: {}
     js/bookmarks.js: {}
     js/account.js: {}
+    js/share.js: {}
   dependencies:
     - core/drupal
     - core/once

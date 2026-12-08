@@ -29,4 +29,4 @@ if [ "$state" -eq 1 ]; then
   fi
 fi
 
-dc vendor/bin/drush en -y pathauto token schema_metatag schema_article schema_web_page schema_course facets search_api search_api_db content_moderation workflows simple_sitemap metatag_open_graph metatag_views schema_web_site scheduler scheduler_content_moderation_integration media media_library jsonapi kh_workflow kh_home kh_search kh_bookmark kh_feedback
+dc vendor/bin/drush en -y pathauto token schema_metatag schema_article schema_web_page schema_course facets search_api search_api_db content_moderation workflows simple_sitemap metatag_open_graph metatag_twitter_cards metatag_views schema_web_site scheduler scheduler_content_moderation_integration media media_library jsonapi kh_workflow kh_home kh_search kh_bookmark kh_feedback

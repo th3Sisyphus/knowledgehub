@@ -5,10 +5,10 @@ dependencies: {  }
 id: node__referensi
 label: 'Content: referensi'
 tags:
+  og_description: '[node:field_ringkasan]'
   description: '[node:field_ringkasan]'
   schema_article_type: Article
   schema_article_headline: '[node:title]'
   schema_article_description: '[node:field_ringkasan]'
   schema_article_date_published: '[node:created:custom:c]'
   schema_article_date_modified: '[node:changed:custom:c]'
-  og_description: '[node:field_ringkasan]'

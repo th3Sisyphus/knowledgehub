@@ -72,6 +72,7 @@ Tampilan: tema `themes/kh_theme`. Gaya minimalis dan padat: satu aksen ungu, rad
 | Command palette | Tekan Ctrl+K (Cmd+K di Mac) atau `/`, atau klik kolom cari di header. Mengetik dua huruf memunculkan hasil langsung. | `themes/kh_theme/js/palette.js`, `modules/kh_search` |
 | Filter di mobile | Di layar 860px ke bawah muncul tombol Filter dengan jumlah filter aktif. Panel terbuka dari bawah. Filter aktif tampil sebagai chip. | `themes/kh_theme/js/facets.js` |
 | Tersimpan (bookmark) | Ikon penanda di kartu dan tombol Simpan di halaman konten. Daftar disimpan di browser, tanpa login, maksimal 100 konten. Halaman `/tersimpan`. | `themes/kh_theme/js/bookmarks.js`, `modules/kh_bookmark` |
+| Bagikan ke sosmed | Tombol WhatsApp, Facebook, X, LinkedIn, dan Salin tautan di konten Published. Preview tautan memakai Open Graph dan Twitter Card: judul, ringkasan, cover. Preview hanya muncul bila situs bisa diakses publik, bukan dari localhost. | `setup/social.php`, `js/share.js` |
 | Umpan balik | "Apakah halaman ini membantu?" di bawah isi konten Published. Laporan di `/admin/reports/kh-feedback`. | `modules/kh_feedback` |
 | Banner kesegaran | Perlu review, Segera direview, Diarsipkan, Pratinjau. Memakai field Review Date. | `kh_theme_freshness()` di `kh_theme.theme` |
 | Mode gelap | Tombol di header, pilihan disimpan di browser. | `js/theme.js`, `templates/html.html.twig` |

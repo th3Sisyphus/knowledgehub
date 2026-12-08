@@ -44,6 +44,20 @@
     {% if node.field_video is not empty %}<div class="node-video">{{ content.field_video }}</div>{% endif %}
     <div class="node-body">{{ content.body }}</div>
     {% if node.field_lampiran is not empty %}<div class="node-lampiran"><h2>Lampiran</h2>{{ content.field_lampiran }}</div>{% endif %}
+    {% if kh.share_url %}
+      {# Tautan biasa tanpa skrip pihak ketiga, jadi tidak ada pelacak yang termuat. #}
+      {% set u = kh.share_url|url_encode %}
+      {% set t = node.label|url_encode %}
+      <div class="share" role="group" aria-label="Bagikan halaman ini">
+        <span>Bagikan:</span>
+        <a class="button" href="https://wa.me/?text={{ t }}%20{{ u }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="button" href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="button" href="https://twitter.com/intent/tweet?url={{ u }}&amp;text={{ t }}" target="_blank" rel="noopener noreferrer">X</a>
+        <a class="button" href="https://www.linkedin.com/sharing/share-offsite/?url={{ u }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button type="button" class="button" data-kh-copy="{{ kh.share_url }}" hidden>Salin tautan</button>
+        <span class="share-status" role="status"></span>
+      </div>
+    {% endif %}
     {% if kh.feedback %}
       <section class="feedback" data-kh-feedback="{{ node.id }}" aria-labelledby="fb-title-{{ node.id }}">
         <p id="fb-title-{{ node.id }}">Apakah halaman ini membantu?</p>

@@ -344,6 +344,7 @@ article.teaser:hover, article.teaser:focus-within { border-color: var(--accent);
 .node-card { padding: var(--s4) var(--s5); border: var(--line-soft); border-radius: var(--r-md); background: var(--surface); }
 .node-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
 .node-kicker .bookmark-btn { margin-left: auto; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s4); font-size: var(--text-sm); }
 .node-head { margin: 0 0 var(--s2); }
 .node-head .page-title, .node h1.page-title, .node h1 { margin: 0; max-width: 28ch; font-size: clamp(1.4rem, 3vw, var(--fs-h1)); line-height: 1.25; }
 .node-meta { margin: 0 0 var(--s3); font: 400 var(--text-sm) var(--font); color: var(--mute); }
@@ -392,7 +393,9 @@ article.teaser:hover, article.teaser:focus-within { border-color: var(--accent);
 .node-body th, .node-body td { padding: var(--s2) var(--s3); border: var(--line-soft); text-align: left; vertical-align: top; }
 .node-body th { background: var(--bg); font-weight: 600; }
 .node-video { margin: var(--s4) 0; }
-.node-video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-sm); }
+/* Drupal menulis width/height di iframe oEmbed (200x113). height: auto membuat aspect-ratio dipakai, jadi video tidak gepeng. */
+.node-video iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r-sm); }
+.node-video video { display: block; width: 100%; height: auto; border-radius: var(--r-sm); background: #000; }
 .node-lampiran { margin: var(--s4) 0 0; }
 .node-lampiran h2 { margin: 0 0 var(--s2); font-size: var(--fs-h3); }
 
@@ -590,7 +593,8 @@ dialog.palette::backdrop { background: rgba(11, 20, 55, .45); backdrop-filter: b
   .account-caret { display: none; }
   .breadcrumb-current { max-width: 14rem; }
 }
-@media (max-width: 760px) {
+/* Header jadi menu hamburger di bawah 1240px: enam menu, kolom cari, dan ikon tidak muat sebaris. */
+@media (max-width: 1240px) {
   .header-inner { flex-wrap: wrap; gap: var(--s2); padding-block: var(--s2); }
   .menu-toggle { display: inline-flex; margin-left: auto; order: 2; }
   .primary-nav { order: 9; flex: 1 1 100%; display: none; }
@@ -601,6 +605,8 @@ dialog.palette::backdrop { background: rgba(11, 20, 55, .45); backdrop-filter: b
   .account { position: static; }
   .account-menu { top: calc(100% + var(--s1)); right: 1rem; left: 1rem; max-height: 75vh; overflow-y: auto; }
   .header-search input { width: 100%; flex: 1; }
+}
+@media (max-width: 760px) {
   .node-card { padding: var(--s4); }
   .fields { gap: var(--s2) var(--s4); }
   .review { gap: var(--s2) var(--s4); }
@@ -656,7 +662,7 @@ dialog.palette::backdrop { background: rgba(11, 20, 55, .45); backdrop-filter: b
   @page { margin: 2cm; }
   body { font-size: 11pt; line-height: 1.5; background: #fff; color: #000; }
   .skip-link, .site-header, .site-footer, .breadcrumb, .facets, .facets-bar, .facets-backdrop, .related, .toc,
-  .feedback, .editor-bar, .freshness--preview, .toast, .messages, .tabs, .pager,
+  .feedback, .share, .editor-bar, .freshness--preview, .toast, .messages, .tabs, .pager,
   .bookmark-btn, .bookmarks-link, .saved-remove, .saved-clear { display: none !important; }
   main, .wrap, .page-shell { max-width: none; padding: 0; margin: 0; }
   .layout, .layout--facets, .layout--node, .layout--facets.layout--node { display: block; }

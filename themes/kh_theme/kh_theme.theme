@@ -423,7 +423,13 @@ function kh_theme_preprocess_node(array &$variables) {
     $variables['kh']['toc'] = count($toc) > 1 ? $toc : [];
   }
 
-  $variables['kh']['editor'] = kh_theme_editor_bar($node, $variables);
+$variables['kh']['editor'] = kh_theme_editor_bar($node, $variables);
+
+  // Tombol bagikan hanya untuk konten terbit. Alamat absolut memuat host, jadi cache dipisah per host.
+  if ($state === 'published' && $variables['view_mode'] === 'full') {
+    $variables['kh']['share_url'] = $node->toUrl('canonical', ['absolute' => TRUE])->toString();
+    $variables['#cache']['contexts'][] = 'url.site';
+  }
 
   $variables['#cache']['tags'][] = 'node:' . $node->id();
   // Banner kesegaran berubah menurut tanggal, jadi cache dibatasi satu hari.

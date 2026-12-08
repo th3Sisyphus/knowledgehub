@@ -51,6 +51,14 @@ og_ok() { curl -s "$BASE/prosedur/sop-perjalanan-dinas" | grep -q 'property="og:
 synonym_ok() { curl -s -G "$BASE/cari" --data-urlencode 'search_api_fulltext=perdin' | grep -q 'class="teaser'; }
 check "sitemap.xml memuat konten Published" sitemap_ok
 check "meta Open Graph di halaman konten" og_ok
+share_ok() {
+  local art; art=$(curl -s "$BASE/prosedur/sop-perjalanan-dinas")
+  echo "$art" | grep -q 'property="og:description"' || { echo "tanpa og:description"; return 1; }
+  echo "$art" | grep -q 'property="og:image" content="[^"]*/cover' || { echo "og:image bukan cover konten"; return 1; }
+  echo "$art" | grep -q 'name="twitter:card" content="summary_large_image"' || { echo "tanpa twitter:card"; return 1; }
+  echo "$art" | grep -q 'https://wa.me/?text=' || { echo "tanpa tombol bagikan"; return 1; }
+}
+check "bagikan: preview per konten dan tombol sosmed" share_ok
 check "sinonim: perdin menemukan konten" synonym_ok
 jsonapi_ok() {
   local body; body=$(curl -s -H 'Accept: application/vnd.api+json' "$BASE/jsonapi/node/prosedur?page%5Blimit%5D=50") || return 1

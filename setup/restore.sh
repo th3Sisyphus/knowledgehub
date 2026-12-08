@@ -18,7 +18,10 @@ drush php:script /opt/drupal/setup/import_content.php
 drush php:script /opt/drupal/setup/governance.php
 drush php:script /opt/drupal/setup/cover.php
 drush php:script /opt/drupal/setup/discovery.php
+drush php:script /opt/drupal/setup/social.php
 drush php:script /opt/drupal/setup/search.php
+# Sesudah search.php: skrip itu membangun ulang view katalog tanpa meta description per halaman.
+drush php:script /opt/drupal/setup/seo_frontend.php
 drush php:script /opt/drupal/setup/theme.php
 # --uri: alamat di dalam sitemap.xml. Cron otomatis menyegarkannya dengan host yang dipakai pengunjung.
 drush --uri="http://127.0.0.1:${DRUPAL_PORT:-8080}" php:script /opt/drupal/setup/sitemap.php

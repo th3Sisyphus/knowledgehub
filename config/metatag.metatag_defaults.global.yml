@@ -7,6 +7,7 @@ _core:
 id: global
 label: Global
 tags:
+  twitter_cards_type: summary_large_image
   description: 'Pusat pengetahuan internal organisasi: SOP, panduan kerja, FAQ, tutorial, dan template untuk pegawai.'
   canonical_url: '[current-page:url]'
   title: '[current-page:title] | [site:name]'
